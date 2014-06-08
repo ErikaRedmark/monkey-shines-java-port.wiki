@@ -12,13 +12,10 @@ A .jar is provided (monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar) in the
 
 1. Download the monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar file
 2. Open a terminal/command window and navigate to the directory that you downloaded the .jar file to.
-3. For the game, run 
 
-`java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.MonkeyShines`
+3. For the game, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.MonkeyShines`
 
-4. For the level editor, run 
-
-`java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.editor.LevelEditor`
+4. For the level editor, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.editor.LevelEditor`
 
 Optional: You may want to also download the 'extra/debug_worlds' contents on the master branch. The debug world is an ongoing world that just contains some 'stuff' that is designed to test game mechanics, but it can be a good entry point to being able to play the game first before hitting the level editor.
 
