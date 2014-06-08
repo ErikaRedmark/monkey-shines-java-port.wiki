@@ -20,6 +20,7 @@ A .jar is provided (monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar) in the
 
 `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.editor.LevelEditor`
 
+Optional: You may want to also download the 'extra/debug_worlds' contents on the master branch. The debug world is an ongoing world that just contains some 'stuff' that is designed to test game mechanics, but it can be a good entry point to being able to play the game first before hitting the level editor.
 
 ## Getting Started: The fairly quick way
 You can compile the .jar yourself. You will need to download and set up Maven to do so
