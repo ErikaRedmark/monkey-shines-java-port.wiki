@@ -27,3 +27,6 @@ You can compile the .jar yourself. You will need to download and set up Maven to
 3. run `mvn install`.
 4. Check for a generated folder called `target` in that directory. In it should contain two jar files. Choose the one that says 'with-dependencies'
 5. Perform steps 2 - 4 from 'Getting Started: The immediate way' to run the program.
+
+# Playing the Game
+[See the relevant wiki page for more information on actual gameplay](Playing the Game)
