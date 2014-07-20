@@ -2,9 +2,9 @@ To those unfamiliar with Monkey Shines, it is a basic platformer, focused on exp
 
 The game is not forgiving: the most common foes will kill Bonzo on contact. Few will just harm his health. There is no way to actually take out an enemy. Avoiding them is the only option.
 
-Collecting all the red keys in a level opens the exit door somewhere; it's up to you to find it. (Note that the current, unfinished version of the game does not end on the exit door: it just stops the bonus tick clock).
+Collecting all the red keys in a level opens the exit door somewhere; it's up to you to find it. The current version of the game will just end and go back to main menu when the exit door is found. Eventually this will go to a score screen.
 
-Collecting all the blue keys in a level opens up a bonus door. Once again, you are required to find it yourself. Going through goes to a mostly harmless area with lots of fruit to get score from.
+Collecting all the blue keys in a level opens up a bonus door. Once again, you are required to find it yourself. Entering a bonus door goes to a mostly harmless area with lots of fruit.
 
 This is not meant to be a comprehensive guide. Whilst the final product is known (since this is a port) the port itself is not done, and since things may change rapidly for still a good while this guide mostly focuses on the basics.
 
@@ -17,6 +17,10 @@ There are currently two provided worlds in the game. If you downloaded the .jar 
 1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game, and currently the only fully playable original level. It has a haunted theme and is one of the easier levels of the game. It has roughly been playtested and is beatable. 
 
 2. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge.
+
+# Playing a level
+
+When loading up the game, you will get a main menu. Some of the buttons do nothing (for now). Click 'New Game', the button with Bonzo holding a baseball bat, and you will be given a dialog. Select the .world file you wish to play.
 
 # Making a level to play
 
