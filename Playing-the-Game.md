@@ -10,7 +10,11 @@ This is not meant to be a comprehensive guide. Whilst the final product is known
 
 # Finding a level to play
 
-Currently, there is only one provided world, the DebugWorld, intended for debugging only. It can be played to get a feel of the game but it is not a 'complete' world, nor is it an example or what a world normally looks like. At this stage in development, there are not any 'fun' worlds. This will be rectified soon as the game matures.
+There are currently two provided worlds in the game. If you downloaded the .jar directly, you will have to navigate on the main repository page and download these worlds manually. Otherwise, they should be in your repository clone on your local machine. Please report any issues, both for the level design itself (**Original Game Levels Only**; if a sprite is missing or the wrong tiles or used or something of that nature) and any other issues general to gameplay.
+
+1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game, and currently the only fully playable original level. It has a haunted theme and is one of the easier levels of the game. It has roughly been playtested and is beatable. 
+
+2. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge.
 
 # Making a level to play
 
@@ -18,7 +22,11 @@ The provided level editor can be used to create worlds. At this moment in time, 
 
 # Work in Progress
 
-As far as I (Erika Redmark) am concerned, this game is in Pre-Alpha, Negative First Class. There are a lot of tweaks that need to still be made to things like damage amounts, speed, etc... to make it play like the original. There are probably yet-undiscovered bugs. And of course there is a lot more work to do in the main menu system to make this game feel like a real game. Please give any (constructive) feedback to maniacmonkeyinspace@gmail.com
+As far as I (Erika Redmark) am concerned, this game is in Alpha. There are a few more tweaks that need to still be made to things like damage amounts, speed, etc... to make it play like the original. There are probably yet-undiscovered bugs. And of course there is a lot more work to do in the main menu system to make this game feel like a real game. Please give any (constructive) feedback to maniacmonkeyinspace@gmail.com
+
+# Original Game Fun Glitch (Windows)
+
+There is a glitch in the **original** windows version of this game, at least on Windows 7 64 bit running under Windows 95 compatibility mode. Any input, even when no focus in on the game, is sent to the game. It is possible to open this newer port of the game at the same time as the original, set window focus to the port, load up in both games two identical levels, and play the port. Input is also sent to the original, causing both to play at once. One will discover they do go out of sync. This port runs at a slightly different speed and uses a custom black-box reverse engineered version of the engine, so it may never play completely parallel. It is nevertheless a pretty neat trick though to see some of the differences in the two engines.
 
 # More information
 
