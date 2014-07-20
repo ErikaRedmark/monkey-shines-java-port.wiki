@@ -8,6 +8,8 @@ Collecting all the blue keys in a level opens up a bonus door. Once again, you a
 
 This is not meant to be a comprehensive guide. Whilst the final product is known (since this is a port) the port itself is not done, and since things may change rapidly for still a good while this guide mostly focuses on the basics.
 
+_Tip: It may help to press the 'Help' button on the main menu. It currently uses the help screen from the original game but is still accurate for this port and can describe gameplay things pretty quickly._
+
 # Finding a level to play
 
 There are currently two provided worlds in the game. If you downloaded the .jar directly, you will have to navigate on the main repository page and download these worlds manually. Otherwise, they should be in your repository clone on your local machine. Please report any issues, both for the level design itself (**Original Game Levels Only**; if a sprite is missing or the wrong tiles or used or something of that nature) and any other issues general to gameplay.
