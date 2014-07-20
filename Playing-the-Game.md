@@ -24,7 +24,14 @@ When loading up the game, you will get a main menu. Some of the buttons do nothi
 
 # Making a level to play
 
-The provided level editor can be used to create worlds. At this moment in time, it IS critical feature complete. This means that, barring unforeseen bugs, you should be able to make every world from the original game if you so had time. There are a few exploited glitches in a few custom worlds for Monkey Shines (such as hazards that don't kill Bonzo, like the rain in Cory's Storm Keep) that aren't available yet in the engine, but the main, core mechanics do exist to make complete worlds.
+The provided level editor can be used to create worlds. At this moment in time, it IS _critical_ feature complete. This means that, barring unforeseen bugs, you should be able to make every world from the original game if you so had time. There are a few exploited glitches in a few custom worlds for Monkey Shines (such as hazards that don't kill Bonzo, like the rain in Cory's Storm Keep) that aren't available yet in the engine, but the main, core mechanics do exist to make complete worlds.
+
+There are a few clunky mechanics to the world editor one should be aware of:
+1. Creating a new world: you must use the 'use default resource pack' checkbox. You can always open the resource pack and change graphics, sounds, and music or copy-paste a different one in, so it doesn't block the ability to make worlds, but it is a bit un-intuitive.
+
+2. Defining Hazards: The current interface is very bad. It works, but could be made a lot cleaner and better. You must hit apply changes before selecting another hazard or the settings won't save.
+
+There are other rough edges as well, but the above two are the main ones to watch out for.
 
 # Work in Progress
 
