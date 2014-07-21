@@ -12,13 +12,13 @@ A .jar is provided (monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar) in the
 
 1. Download the monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar file
 
-1a. If you want to just play the game (no level editor) you can just double click the .jar file and open it up. Otherwise, continue to step 2.
+2. If you want to just play the game (no level editor) you can just double click the .jar file and open it up. Otherwise, continue to step 3.
 
-2. Open a terminal/command window and navigate to the directory that you downloaded the .jar file to.
+3. Open a terminal/command window and navigate to the directory that you downloaded the .jar file to.
 
-3. For the game, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.MonkeyShines'. As stated by 1a, you can also just double click to do this.
+4. For the game, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.MonkeyShines'. As stated by step 2, you can also just double click to do this.
 
-4. For the level editor, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.editor.LevelEditor`
+5. For the level editor, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.editor.LevelEditor`
 
 Optional: You may want to also download the 'extra/debug_worlds' contents on the master branch, as well as 'src/resources/worlds/Spooked' for the first level of the original game. The debug world is an ongoing world that just contains some 'stuff' that is designed to test game mechanics, but the 'Spooked' level is a good entry point to playing the game, as it was also the original demo level.
 
