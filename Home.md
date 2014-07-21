@@ -16,7 +16,7 @@ A .jar is provided (monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar) in the
 
 3. Open a terminal/command window and navigate to the directory that you downloaded the .jar file to.
 
-4. For the game, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.MonkeyShines'. As stated by step 2, you can also just double click to do this.
+4. For the game, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.MonkeyShines`. As stated by step 2, you can also just double click to do this.
 
 5. For the level editor, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.editor.LevelEditor`
 
