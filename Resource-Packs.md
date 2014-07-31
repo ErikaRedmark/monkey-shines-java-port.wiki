@@ -1,4 +1,5 @@
 A resource pack (in terms of this game) is a .zip file containing a certain set of graphics, sounds, and music for a level. If you look at a World, for example 'Spooked', you will find two files:
+
 1) Spooked.world
 2) Spooked.zip
 
