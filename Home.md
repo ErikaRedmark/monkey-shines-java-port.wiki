@@ -8,7 +8,7 @@ As the game is a work in progress, so is this wiki.
 You must have Java 7 or higher installed.
 
 ## Getting Started: The immediate way
-A .jar is provided (monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar) in the root folder of the project. This is only up to date in the master branch. This allows one to quickly run the game and level editor without downloading the code and compiling it or setting it up in Eclipse.
+A .jar is provided (monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar) in the root folder of the project. This is only up to date in the master branch. This allows one to quickly run the game and level editor without downloading the code and compiling it or setting it up in Eclipse. Please note that current versions of the game do NOT have easy-to-double-click-and-well-named launch icons yet.
 
 1. Download the monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar file
 
