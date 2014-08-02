@@ -12,7 +12,7 @@ _Tip: It may help to press the 'Help' button on the main menu. It currently uses
 
 # Finding a level to play
 
-There are currently two provided worlds in the game. If you downloaded the .jar directly, you will have to navigate on the main repository page and download these worlds manually. Otherwise, they should be in your repository clone on your local machine. Please report any issues, both for the level design itself (**Original Game Levels Only**; if a sprite is missing or the wrong tiles or used or something of that nature) and any other issues general to gameplay.
+There are currently two provided worlds in the game. If you downloaded the .jar directly, you will have to navigate on the main repository page and download these worlds manually. Otherwise, they should be in your repository clone on your local machine. Please report any issues, both for the level design itself (**Original Game Levels Only**; if a sprite is missing or the wrong tiles are used or something of that nature) and any other issues general to gameplay.
 
 1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game, and currently the only fully playable original level. It has a haunted theme and is one of the easier levels of the game. It has roughly been playtested and is beatable. Note that there are 6 extra-life goodies right at the start. This is because the game is still in play-testing phase. They will be removed from the final game (or you can remove them yourself using the level editor) eventually.
 
