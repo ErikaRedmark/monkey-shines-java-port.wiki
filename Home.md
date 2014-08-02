@@ -8,7 +8,7 @@ As the game is a work in progress, so is this wiki.
 You must have Java 7 or higher installed.
 
 ## Getting Started: The immediate way
-A .jar is provided (monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar) in the root folder of the project. This is only up to date in the master branch. This allows one to quickly run the game and level editor without downloading the code and compiling it or setting it up in Eclipse. Please note that current versions of the game do NOT have easy-to-double-click-and-well-named launch icons yet.
+A .jar is provided (monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar) in the root folder of the project. This is effectively the main application that you will run to play the game or use the level editor. This is only up to date in the master branch. This allows one to quickly run the game and level editor without downloading the code and compiling it or setting it up in Eclipse. Please note that current versions of the game do NOT have easy-to-double-click-and-well-named launch icons yet.
 
 1. Download the monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar file
 
@@ -23,7 +23,7 @@ A .jar is provided (monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar) in the
 Optional: You may want to also download the 'extra/debug_worlds' contents on the master branch, as well as 'src/resources/worlds/Spooked' for the first level of the original game. The debug world is an ongoing world that just contains some 'stuff' that is designed to test game mechanics, but the 'Spooked' level is a good entry point to playing the game, as it was also the original demo level.
 
 ## Getting Started: The fairly quick way
-You can compile the .jar yourself. You will need to download and set up Maven to do so
+You can compile the code and create the .jar yourself. You will need to download and set up Maven to do so
 
 1. Checkout the master branch
 2. Navigate to the folder containing the pom.xml (this should be in the "Monkey Shines" folder)
