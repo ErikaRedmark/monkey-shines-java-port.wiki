@@ -32,7 +32,35 @@ You can look at an existing resource pack for an example to follow along.
 * **conveyers.png:** An image with a width of 200 and any height that is a multiple of 20. Conveyer belt tiles are 20x20. Each row is one 'type' of tile. Each type consists of five frames of animation. The first five in the row represent the clockwise rotating conveyer, and the next five represent the same conveyer moving anti-clockwise. There can be as many types of conveyers (rows) as needed, although most levels use only 2 as the original only allowed for 2.
 * **collapsing.png:** Same dimension restrictions as _conveyers.png_. Each row consists of 10 frames of animation for one type of collapsible tile. There can be as many types of collapsibles (rows) as needed. Note that the last frame of animation (the last column) is what shows when the collapsible has completely been destroyed. This is normally completely blank to show it 'fell away', but may contain any suitable graphic demonstrating that the platform will no longer support Bonzo.
 * **background#.png:** A 640x400 image. There may be up to 256 different backgrounds for one world. Unlike the original game, a background covers the entire size of a level screen, so there is freedom with these graphics to incorporate scenery into a level in ways not possible or otherwise difficult with standard scenery tiles.
-* **pattern#.png:** Any image size less than 640 width by 400 height. A pattern starts at the top-left of the screen, and then is basically patterned out, filling the screen. This makes it easy to make backgrounds without covering every pixel of a 640x400 space and still can look nice. This is the background style the original game used (specifically, it used 64x64 size patterns)
+* **pattern#.png:** Any image size less than 640 width by 400 height. There may be up to 256 different patterns for one world. A pattern starts at the top-left of the screen, and then is basically patterned out, filling the screen. This makes it easy to make backgrounds without covering every pixel of a 640x400 space and still can look nice. This is the background style the original game used (specifically, it used 64x64 size patterns)
+* **sprite#.png** An image that is _either_ 320x40 _or_ 320x80. Each cell is 40x40 and contains one frame of animation for the sprite. If the sprite-sheet has two rows, then the top row is the sprite when moving right, and the bottom row is the sprite moving left. There may be up to 256 sprites per world. A sprite with two animations _only counts as one sprite_.
 * **explosion.png** A 160x20 image, each 20x20 cell being one frame of an explosion animation. Explosions occur whenever Bonzo touches a hazard that itself explodes. This is generally not too important to modify and can easily be taken whole-cloth from the default resource pack.
 * **yums.png** A 320x20 image, each 20x20 cell being one frame of the 'yum' animation. This occurs whenever Bonzo grabs any goodie. Like explosions, it is generally not important to modify this from the default.
 
+# Sounds
+
+All sounds are in .ogg format. *Please Note that due to an unknown issue with the current ogg decoder, files less than around 7K do NOT load*.
+
+* **applause.ogg:** _Currently unused_ Intended for when finishing a level with a high score.
+* **bee.ogg:** Plays when bonzo loses health from a sprite. In almost all cases, health draining sprites are bees to distinguish them for the actual killer enemies.
+* **bonzoBombDeath.ogg:** Plays when bonzo is killed by a bomb.
+* **bonzoElectricDeath.ogg:** Plays when bonzo touches a hazard that uses the 'Electric' death type.
+* **bonzoHurt.ogg:** Plays when bonzo takes damage from a fall. This does NOT include losing health to sprites and does not overlap with _bee.ogg_.
+* **bonzoStandardDeath.ogg:** Plays when bonzo is killed by a sprite, or if a hazard is indicated to use standard death animation.
+* **energyRestore.ogg:** Plays when bonzo grabs an energy restore powerup.
+* **explosion.ogg:** Plays when bonzo causes an explosion by walking into an exploding hazard wearing the shield.
+* **extraLife.ogg:** _Will be removed_
+* **lastBlueKey.ogg:** Plays when bonzo has grabbed the last blue key, indicating the bonus door is open.
+* **lastRedKey.ogg:** Plays when bonzo has grabbed the last red key, indicating the exit door is open.
+* **levelFinishedScreen.ogg:** _Currently unused_ Intended for when bonzo has finished the level, right before the highscores and applause.
+* **powerupExtraLife.ogg:** Plays when bonzo grabs an extra life powerup.
+* **powerupFade.ogg:** Plays when bonzo's powerup starts fading, to alert the player that the powerup will cease functioning soon. Only applies to shield, wing, and multiplier powerups.
+* **powerupShield.ogg:** Plays when bonzo grabs the shield powerup.
+* **powerupWing.ogg:** Plays when bonzo grabs the wing powerup.
+* **tick.ogg:** Plays once each time the bonus timer ticks down after all red keys have been collected, and stops playing when the level ends or the timer reaches zero.
+* **yes.ogg:** _Currently unused_ Intended for when the dialog 'Enter Name' for a high score is shown.
+* **yum.ogg:** Plays when a generic goodie or key is collected. Generic goodies are typically fruits.
+
+# Music
+
+There is only one file, **music.ogg**. It will play in repeat until the level ends.
