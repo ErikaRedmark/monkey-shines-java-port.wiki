@@ -22,6 +22,10 @@ There are currently two provided worlds in the game. If you downloaded the .jar 
 
 When loading up the game, you will get a main menu. Some of the buttons do nothing (for now). Click 'New Game', the button with Bonzo holding a baseball bat, and you will be given a dialog. Select the .world file you wish to play.
 
+# Ending a level
+
+A level ends when you either get to the exit door, lose your lives, or press the 'escape' key. 
+
 # Making a level to play
 
 The provided level editor can be used to create worlds. At this moment in time, it IS _critical_ feature complete. This means that, barring unforeseen bugs, you should be able to make every world from the original game if you so had time. There are a few exploited glitches in a few custom worlds for Monkey Shines (such as hazards that don't kill Bonzo, like the rain in Cory's Storm Keep) that aren't available yet in the engine, but the main, core mechanics do exist to make complete worlds.
