@@ -7,7 +7,7 @@ As the game is a work in progress, so is this wiki.
 ## Preconditions
 You must have Java 7 or higher installed.
 
-You must have downloaded one of the releases from here: 
+You must have downloaded one of the releases from here. The instructions in this document will always reflect the latest release: 
 
 https://github.com/ErikaRedmark/monkey-shines-java-port/releases
 
@@ -16,15 +16,13 @@ The .jar is effectively the main application that you will run to play the game 
 
 1. Download the monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar file
 
-2. If you want to just play the game (no level editor) you can just double click the .jar file and open it up. Otherwise, continue to step 3.
+2. If you want to just play the game (no level editor) you can just double click the .jar file and open it up, and move on to [Gameplay](Playing the Game) Otherwise, continue to step 3.
 
 3. Open a terminal/command window and navigate to the directory that you downloaded the .jar file to.
 
 4. For the game, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.MonkeyShines`. As stated by step 2, you can also just double click to do this.
 
 5. For the level editor, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.editor.LevelEditor`
-
-Optional: You may want to also download the 'extra/debug_worlds' contents on the master branch, as well as 'src/resources/worlds/Spooked' for the first level of the original game. The debug world is an ongoing world that just contains some 'stuff' that is designed to test game mechanics, but the 'Spooked' level is a good entry point to playing the game, as it was also the original demo level.
 
 ## Getting Started: The fairly quick way
 You can compile the code and create the .jar yourself. You will need to download and set up Maven to do so
