@@ -12,15 +12,17 @@ _Tip: It may help to press the 'Help' button on the main menu. It currently uses
 
 # Finding a level to play
 
-There are currently two provided worlds in the game. If you downloaded the .jar directly, you will have to navigate on the main repository page and download these worlds manually. Otherwise, they should be in your repository clone on your local machine. Please report any issues, both for the level design itself (**Original Game Levels Only**; if a sprite is missing or the wrong tiles are used or something of that nature) and any other issues general to gameplay.
+There are currently three provided worlds in the game. You can download them from the master branch or just access them from the World Selection screen in the game (click the 'Play' button on the main menu)
 
 1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game, and currently the only fully playable original level. It has a haunted theme and is one of the easier levels of the game. It has roughly been playtested and is beatable. Note that there are 6 extra-life goodies right at the start. This is because the game is still in play-testing phase. They will be removed from the final game (or you can remove them yourself using the level editor) eventually.
 
-2. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge.
+2. **In The Swing(_Monkey Shines/src/resources/worlds/In The Swing_)**: This was the last level of the original game, although it's probably second in terms of difficulty. It has also been playtested to be beatable.
+
+2. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds eventually slated for the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
 
 # Playing a level
 
-When loading up the game, you will get a main menu. Some of the buttons do nothing (for now). Click 'New Game', the button with Bonzo holding a baseball bat, and you will be given a dialog. Select the .world file you wish to play.
+When loading up the game, you will get a main menu. All buttons are functional except the high scores (for now). Click 'Play Game' button (the one with Bonzo holding a baseball bat) to go to the World Selection screen. Not all the original worlds are listed (still need to be ported) but you can choose from the ones that do exist now, or click 'Other' to load a custom world.
 
 # Ending a level
 
@@ -32,11 +34,9 @@ The provided level editor can be used to create worlds. At this moment in time, 
 
 There are a few clunky mechanics to the world editor one should be aware of:
 
-1. Creating a new world: you must use the 'use default resource pack' checkbox. You can always open the resource pack and change graphics, sounds, and music or copy-paste a different one in, so it doesn't block the ability to make worlds, but it is a bit un-intuitive.
+1. Defining Hazards: The current interface is very bad. It works, but could be made a lot cleaner and better. You must hit apply changes before selecting another hazard or the settings won't save.
 
-2. Defining Hazards: The current interface is very bad. It works, but could be made a lot cleaner and better. You must hit apply changes before selecting another hazard or the settings won't save.
-
-There are other rough edges as well, but the above two are the main ones to watch out for.
+There are other rough edges as well, but the above one is the main one to watch out for.
 
 # Work in Progress
 
