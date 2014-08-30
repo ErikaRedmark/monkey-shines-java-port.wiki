@@ -1,6 +1,6 @@
 To those unfamiliar with Monkey Shines, it is a basic platformer, focused on exploration and finding all the keys required to exit a world (also, not dying). Worlds are more similar to Castlevania or Metroid than things like Mario: The world is composed of many 'screens', and moving between screens moves between sections of the world. Your character, Bonzo, depending on the design of a level may be travelling and backtracking quite a lot through these sections. The game requires a good sense of direction and some strategy in how you choose to go through a level, as there are many possible paths you can take, and which order they are done in can affect how quickly you can get through the level, or how much score you can accumulate before completing it.
 
-The game is not forgiving: the most common foes will kill Bonzo on contact. Few will just harm his health. There is no way to actually take out an enemy. Avoiding them is the only option.
+The game is not forgiving: the most common foes will kill Bonzo on contact. Few (almost exclusively bees) will just harm his health. There is no way to actually take out an enemy. Avoiding them is the only option.
 
 Collecting all the red keys in a level opens the exit door somewhere; it's up to you to find it. The current version of the game will just end and go back to main menu when the exit door is found. Eventually this will go to a score screen.
 
