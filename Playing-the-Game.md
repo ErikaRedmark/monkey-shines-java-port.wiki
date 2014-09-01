@@ -14,7 +14,7 @@ _Tip: It may help to press the 'Help' button on the main menu. It currently uses
 
 There are currently three provided worlds in the game. You can download them from the master branch or just access them from the World Selection screen in the game (click the 'Play' button on the main menu)
 
-1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game, and currently the only fully playable original level. It has a haunted theme and is one of the easier levels of the game. It has roughly been playtested and is beatable. Note that there are 6 extra-life goodies right at the start. This is because the game is still in play-testing phase. They will be removed from the final game (or you can remove them yourself using the level editor) eventually.
+1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game. It has a haunted theme and is one of the easier levels of the game. It has roughly been playtested and is beatable. Note that there are 6 extra-life goodies right at the start. This is because the game is still in play-testing phase. They will be removed from the final game (or you can remove them yourself using the level editor) eventually.
 
 2. **In The Swing(_Monkey Shines/src/resources/worlds/In The Swing_)**: This was the last level of the original game, although it's probably second in terms of difficulty. It has also been playtested to be beatable.
 
