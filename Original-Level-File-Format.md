@@ -17,9 +17,9 @@ This test examination will look at Spaced Out. All data will be in Hex form.
 
 ## Examined
 First 5 values are shorts:
-`001D =   29 Red Keys
-0020 =   32 Blue Keys
-005A =   90 Fruit in total (includes keys???)
+`001D =   29 Red Keys`
+`0020 =   32 Blue Keys`
+`005A =   90 Fruit in total (includes keys???)
 0384 =  900 Exit Door Level (not required in port)
 0451 = 1105 Bonus Door Level`
 
