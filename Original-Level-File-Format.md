@@ -4,11 +4,13 @@ This is an ongoing collection of information attempting to understand the old fi
 2. Be able to find the .WrLd resource and the .Plvl resources (associated with the proper levels) within the .msh file and/or the file generated automatically by SheepShaver for preserving resource forks.
 
 # Common
+
 All `short` values are 2 bytes, signed, and little-endian.
 
 All `bool` types are 1 byte.
 
 # World (.WrLd)
+
 This test examination will look at Spaced Out. All data will be in Hex form.
 
 ## Raw
@@ -16,6 +18,7 @@ This test examination will look at Spaced Out. All data will be in Hex form.
 `001D0020005A03840451000100010002000100010001000200000000000000000000000000000000000001010000000000000000000000000000000F000F001000140014001400100000000000000000000000000000000000000012001200000000000000000000000000000000000000000000000000000000`
 
 ## Examined
+
 First 5 values are shorts:  
 `001D =   29 Red Keys`  
 `0020 =   32 Blue Keys`  
@@ -96,3 +99,246 @@ Parallel array to hazards list of shorts; explosion sounds. In the port, all exp
 `[13] = 0000`  
 `[14] = 0000`  
 `[15] = 0000`  
+
+# Level (.Plvl)
+
+There is no indication in the data itself which id the level is. That is part of the resource id itself when seen in ResEdit, so that information will depend on whatever form the export of the resource fork is.
+
+```
+- 0002 = Number of sprites
+- 0004 = Number of items
+```
+
+First array of type MSSpriteData is for actual sprites:
+
+
+`[0] MSSpriteData:`  
+First value is the actual short, second is the decimal value, and third is which field on the original level editor it refers to.
+
+```
+Location(x, y)
+- 00C8 = 200 | Vertical
+- 01F4 = 500 | Horizontal
+
+Minimum(x, y)
+- 00C8 = 200 | Top
+- 0154 = 340 | Left
+
+Maximum(x, y)
+- 00DC = 220 | Bottom - 40
+- 0258 = 600 | Right - 40
+
+Speed(x, y) Remember that speeds are inverted in port.
+- FFFF = -1 | (Velocity) Vertical
+- FFFE = -2 | (Velocity) Horizontal
+
+- 000E = 14 (Sprite Id)
+- 000A = 10 (Set of flags -> 0000 0000 | 0000 1010)
+                                              | |
+                   two-way facing ------------+ +------------- sprite kills
+```
+
+Possible majour issue with sprite ids: In the port a sprite may have two sets of animation, but both sets
+are ONE id, with extra metadata specifying if it can face a specific direction. The original had each sprite sheet it's own id. Will need to look at resource pack dynamically and build a mapping from sprite Id in original to sprite Id AND single facing direction (basically a single piece of data will become two based on the resource pack)
+
+```
+[1] MSSpriteData: 
+- 012C = 300
+- 0190 = 400
+
+- 0128 = 296
+- 00ED = 237
+
+- 01AD = 429 | Bottom - 40
+- 0258 = 600 | Right - 40
+
+- 0002 = 2
+- 0002 = 2
+
+- 001D = 29 (Sprite Id)
+- 000A = 2 (Set of flags -> 0000 0000 | 0000 0010)
+                                               |
+                                               +------------- sprite kills
+```
+
+Next one looks almost like a copy of the first sprite, but no such sprite exists...
+
+```
+[2] MSSpriteData: (But there are only two sprites on this screen?!)
+- 00C8 = 200
+- 0244 = 580
+
+- 00C8 = 200
+- 0154 = 340
+
+- 00DC = 220
+- 0258 = 600
+
+- FFFF = -1
+- FFFE = -2
+
+- 000E = 14
+- 000A = 10 (Set of flags -> 0000 0000 | 0000 1010)
+                                              | |
+                   two-way facing ------------+ +------------- sprite kills
+```
+
+Padding (No more sprites)  
+```
+- [3] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [4] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [5] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [6] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [7] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [8] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [9] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+```
+
+Second array of 25 MSSpriteData, but that structure is actually re-used to store goodies. Fields take on a different meaning.
+
+ResourceId is the goodie id (1:1 correspondence in port). subKind appears to be a counter. location.x and location.y appear to be pixel-locations as the sprites would use (offset by the 80 pixels of the UI) that would resolve to a grid location. This may be because goodies use the same sprite collision (pixel perfect) logic that sprites do.
+
+```
+[0] MSSpriteData (Goodie):
+- 00A0 = 160 (160 / 20 = 8)  Location.x is the ROW, not column. It takes the 80 pixel UI adjustment of 4 tiles for a final total of 4.
+- 01CC = 460 (460 / 20 = 23)
+(Goodie exists at 4, 23)
+Row 4, column 23 (remember row 0 is the first row, and column 0 is first col)
+
+- 0000 = Unused
+- 0000 = Unused
+
+- 0000 = Unused
+- 0000 = Unused
+
+- 0000 = Unused
+- 0000 = Unused
+
+- 0001 = Blue Key
+- 0003 = Possibly means the number of goodies left in the array?
+
+[1] MSSpriteData (Goodie):
+- 00A0 = 160 | ( 8 )
+- 0230 = 560 | ( 28)
+
+- 0000 0000 | 0000 0000 | 0000 0000
+
+- 0007 = Banana
+- 0002 = One less than last element
+
+[2] MSSpriteData (Goodie):
+- 0104
+- 012C
+
+- 0000 0000  | 0000 0000  | 0000 0000 
+
+- 0000 = Red Key
+- 0001 = One less than last element
+
+[3] MSSpriteData (Goodie):
+- 00A0
+- 0028
+
+- 0000 0000 |  0000 0000  | 0000  0000 
+
+- 0000 = Red Key
+- 0000 = Last goodie in the array?
+
+- [4] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [5] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [6] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [7] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [8] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+- [9] 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000 | 0000 0000
+```
+
+Unsure why these are not zero... This looks like garbage data.
+
+```
+- [10] 0078 6D8A | 2F3C 0028 | 0028 2F3C | 003C 003C | A8A7 554F 
+- [11] 2F2F 0006 | 4879 0078 | 6D8A A8AD | 101F 6710 | 3F3C 03E9 
+- [12] 61FF FFFF | D3E0 544F | 6000 016E | 4879 0078 | 6D8A 2F3C 
+- [13] 0028 0064 | 2F3C 003C | 0078 A8A7 | 554F 2F2F | 0006 4879 
+- [14] 0078 6D8A | A8AD 101F | 6710 3F3C | 03EA 61FF | FFFF D3AA 
+- [15] 544F 6000 | 0138 4879 | 0078 6D8A | 2F3C 0028 | 00A0 2F3C 
+- [16] 003C 00B4 | A8A7 554F | 2F2F 0006 | 4879 0078 | 6D8A A8AD 
+- [17] 101F 6710 | 3F3C 03EB | 61FF FFFF | D374 544F | 6000 0102 
+- [18] 4879 0078 | 6D8A 2F3C | 0028 00DC | 2F3C 003C | 00F0 A8A7 
+- [19] 554F 2F2F | 0006 4879 | 0078 6D8A | A8AD 101F | 6710 3F3C 
+- [20] 03EC 61FF | FFFF D33E | 544F 6000 | 00CC 4879 | 0078 6D8A 
+- [21] 2F3C 0028 | 0118 2F3C | 003C 012C | A8A7 554F | 2F2F 0006 
+- [22] 4879 0078 | 6D8A A8AD | 101F 6710 | 3F3C 03ED | 61FF FFFF 
+- [23] D308 544F | 6000 0096 | 4879 0078 | 6D8A 2F3C | 0014 021C 
+- [24] 2F3C 003C | 0244 A8A7 | 554F 2F2F | 0006 4879 | 0078 6D8A 
+```
+
+The Level Data Array (`short levelData[32][20]`);
+32 * 20 level data array = 640 elements of shorts making 1280 bytes. However, the data is not stored in row/column form. It is stored in column/row form, with an entire column of tiles first. (as in, from top to bottom on the leftmost side, then top to bottom on the next col...)
+
+Legend:
+
+1. For solids, the value is the id, directly, up to 32.
+2. For thrus, the value is between 33 -> 64 and the id is value - 33 (Basically, the original game graphics only allowed for 32 solids)
+3. For scenes, the id is value - 81 and the value is between 81 and ?
+4. For hazards ?
+5. For Conveyers ?
+6. For collapsibles ?
+
+```
+- 0001 0000 0000 0000 0000 0010 000E 0008 0008 0008 0008 0008 0008 000D 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003F 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 00C1 003E 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 003F 0001 
+- 0002 0000 0000 0000 0000 003F 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 003E 003E 0001 
+- 0001 0000 0000 0000 0000 003E 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0006 003F 003F 0001 
+- 0001 0000 0000 0000 0000 003F 0000 0000 0000 0000 0000 0000 0000 0000 0000 0006 0005 003E 0000 0001 
+- 0001 0000 0000 0000 0000 003E 0000 0000 0000 0000 0000 0000 0000 0000 0006 0005 0007 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003F 0000 0000 0000 0000 0000 0000 0000 0006 0005 0007 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003E 0000 0000 0000 0000 0000 0000 0006 0005 0007 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003F 0000 0000 0000 0000 0000 0006 0005 0007 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003E 0000 0000 0000 0000 0006 0005 0007 0000 0000 0000 0000 0000 0000 0001 
+- 0003 0000 0000 0000 0000 0000 0000 0000 0000 0006 0005 0007 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 0000 0000 0000 0006 0005 0007 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 0000 0000 0006 0005 0007 0006 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0007 0000 0000 0000 0000 0000 0006 0005 0007 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0000 0000 0000 003E 0000 0006 0005 0007 0000 00C1 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0000 0000 0000 003F 0000 0005 0007 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 003E 0000 0000 0000 0000 0007 0000 0000 0000 0000 000F 0061 0061 0061 0061 0061 0061 0061 0061 000F 
+- 003F 0000 0000 0000 0000 003E 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001
+- 0006 0000 0000 0000 0000 003F 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003E 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003F 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003E 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 00C2 003F 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003E 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001
+- 0001 0000 0000 0000 0000 003F 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003E 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0003 0000 0000 0000 0000 003F 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 00C8 003E 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003F 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001
+- 0001 0000 0000 0000 0000 003E 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001 
+- 0001 0000 0000 0000 0000 003F 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0001
+```
+
+Starting location of bonzo (In pixel location like all sprites. X field must be 80 pixel adjusted for UI  
+```
+- 01A4 = 420 (Vertical)
+- 00B4 = 180 (Horiztonal)
+```
+
+This seems like screen id, but is actually .ppat resource id.  
+`- 03E8 = 1000`  
+.ppat are not sequentially ordered (at least in Spaced Out) going from 129 to 131 to 135 to 1000... so it may be required to look at all available pattern numbers, order them, and then based on the index in the ordered array determines which pattern in the resource pack they get.
+
+## Missing Information
+* Declaring Hazards (Integer range and offset)
+* Declaring Conveyers (Integer range and offset)
+* Declaring Collapsibles (Integer range and offset)
+* Integer range for Scenery (maximum value)
+* Sprite flags in subKind for Exit Door
+* ... Bonus Door
+* ... Energy Drainer
+* ... Slow Animation
+* ... Cycling/Increasing frames (given all sprites above were increasing frames, most likely increasing is 0 and cycling is 1)
+
+Level format convention for declaring hazards, conveyrs, and collapsibles, as well as maxmimum value for scenes (effecitvely the valid numerical ranges for each tile type)
+Flags for door, bonus, energy drainer, and slow animation in MSSpriteData for the last short value subKind.
