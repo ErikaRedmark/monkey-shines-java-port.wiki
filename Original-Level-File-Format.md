@@ -109,7 +109,7 @@ There is no indication in the data itself which id the level is. That is part of
 - 0004 = Number of items
 ```
 
-First array of type MSSpriteData is for actual sprites:
+First array of type MSSpriteData is for actual sprites. After saving debug levels, it appears that the sprites are written out to the file in a random order, however order should be irrelevant:
 
 
 `[0] MSSpriteData:`  
@@ -140,6 +140,8 @@ Speed(x, y) Remember that speeds are inverted in port.
 
 Possible majour issue with sprite ids: In the port a sprite may have two sets of animation, but both sets
 are ONE id, with extra metadata specifying if it can face a specific direction. The original had each sprite sheet it's own id. Will need to look at resource pack dynamically and build a mapping from sprite Id in original to sprite Id AND single facing direction (basically a single piece of data will become two based on the resource pack)
+
+Finally, the Id will always be `0` for the bonus door and `1` for the exit door.
 
 ```
 [1] MSSpriteData: 
@@ -340,15 +342,8 @@ This seems like screen id, but is actually .ppat resource id.
 .ppat are not sequentially ordered (at least in Spaced Out) going from 129 to 131 to 135 to 1000... so it may be required to look at all available pattern numbers, order them, and then based on the index in the ordered array determines which pattern in the resource pack they get.
 
 ## Missing Information
-* Declaring Hazards (Integer range and offset)
-* Declaring Conveyers (Integer range and offset)
-* Declaring Collapsibles (Integer range and offset)
-* Integer range for Scenery (maximum value)
-* Sprite flags in subKind for Exit Door
-* ... Bonus Door
-* ... Energy Drainer
-* ... Slow Animation
-* ... Cycling/Increasing frames (given all sprites above were increasing frames, most likely increasing is 0 and cycling is 1)
+* Interpreting sprite flags to get Cycling vs Increasing frames.
+* ... two sets verticle vs two sets horizontal vs neither
 
 Level format convention for declaring hazards, conveyrs, and collapsibles, as well as maxmimum value for scenes (effecitvely the valid numerical ranges for each tile type)
 Flags for door, bonus, energy drainer, and slow animation in MSSpriteData for the last short value subKind.
