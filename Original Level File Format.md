@@ -113,8 +113,6 @@ First array of type MSSpriteData is for actual sprites. After saving debug level
 
 
 `[0] MSSpriteData:`  
-First value is the actual short, second is the decimal value, and third is which field on the original level editor it refers to.
-
 ```
 Location(x, y)
 - 00C8 = 200 | Vertical
@@ -125,8 +123,8 @@ Minimum(x, y)
 - 0154 = 340 | Left
 
 Maximum(x, y)
-- 00DC = 220 | Bottom - 40
-- 0258 = 600 | Right - 40
+- 00DC = 220 | Bottom - 40 (Bottom in ORIGINAL, not port)
+- 0258 = 600 | Right - 40 (Right in ORIGINAL, not port)
 
 Speed(x, y) Remember that speeds are inverted in port.
 - FFFF = -1 | (Velocity) Vertical
@@ -141,7 +139,23 @@ Speed(x, y) Remember that speeds are inverted in port.
 Possible majour issue with sprite ids: In the port a sprite may have two sets of animation, but both sets
 are ONE id, with extra metadata specifying if it can face a specific direction. The original had each sprite sheet it's own id. Will need to look at resource pack dynamically and build a mapping from sprite Id in original to sprite Id AND single facing direction (basically a single piece of data will become two based on the resource pack)
 
-Finally, the Id will always be `0` for the bonus door and `1` for the exit door.
+Finally, the Id will always be `0` for the bonus door and `1` for the exit door, given how the original was hard-coded. There is no need to check additional flags for that.
+
+Below is a Legend (not verified!) of all the different flags in the final short for the MSSpriteData. Unfortunately, level exports seem to show conflicting data so so far these are guesses:
+
+```
+0000 0000 | [1] [2] [3] [4] | [5] [6] [7] [8]
+1. ?
+2. ?
+3. ?
+4. Slow Animation
+5. Two Way facing (Horizontal)
+6. Two Way facing (Vertical)
+7. Sprite Kills
+8. Energy Drainer
+```
+
+Most likely two of the '?' refers to bonus and exit doors, and there is also the concept of increasing vs cycling frames to figure out.
 
 ```
 [1] MSSpriteData: 
@@ -278,6 +292,7 @@ The Level Data Array (`short levelData[32][20]`);
 32 * 20 level data array = 640 elements of shorts making 1280 bytes. However, the data is not stored in row/column form. It is stored in column/row form, with an entire column of tiles first. (as in, from top to bottom on the leftmost side, then top to bottom on the next col...)
 
 Legend:
+
 **Remember that a - indicates a hex value from the binary file. These are only legend values**
 ```
 0x0000 -> Empty  
@@ -344,6 +359,3 @@ This seems like screen id, but is actually .ppat resource id.
 ## Missing Information
 * Interpreting sprite flags to get Cycling vs Increasing frames.
 * ... two sets verticle vs two sets horizontal vs neither
-
-Level format convention for declaring hazards, conveyrs, and collapsibles, as well as maxmimum value for scenes (effecitvely the valid numerical ranges for each tile type)
-Flags for door, bonus, energy drainer, and slow animation in MSSpriteData for the last short value subKind.
