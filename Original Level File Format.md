@@ -348,7 +348,3 @@ Starting location of bonzo (In pixel location like all sprites. X field must be 
 This seems like screen id, but is actually .ppat resource id.  
 `- 03E8 = 1000`  
 .ppat are not sequentially ordered (at least in Spaced Out) going from 129 to 131 to 135 to 1000... so it may be required to look at all available pattern numbers, order them, and then based on the index in the ordered array determines which pattern in the resource pack they get.
-
-## Missing Information
-* Interpreting sprite flags to get Cycling vs Increasing frames.
-* ... two sets verticle vs two sets horizontal vs neither
