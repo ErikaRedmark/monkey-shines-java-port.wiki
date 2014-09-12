@@ -132,8 +132,6 @@ Speed(x, y) Remember that speeds are inverted in port.
 
 - 000E = 14 (Sprite Id)
 - 000A = 10 (Set of flags -> 0000 0000 | 0000 1010)
-                                              | |
-                   two-way facing ------------+ +------------- sprite kills
 ```
 
 Possible majour issue with sprite ids: In the port a sprite may have two sets of animation, but both sets
@@ -141,21 +139,20 @@ are ONE id, with extra metadata specifying if it can face a specific direction. 
 
 Finally, the Id will always be `0` for the bonus door and `1` for the exit door, given how the original was hard-coded. There is no need to check additional flags for that.
 
-Below is a Legend (not verified!) of all the different flags in the final short for the MSSpriteData. Unfortunately, level exports seem to show conflicting data so so far these are guesses:
+Below is a Legend (partially verified) of the flags for Subkind. Some items are not required for the port.
 
 ```
-0000 0000 | [1] [2] [3] [4] | [5] [6] [7] [8]
-1. ?
-2. ?
-3. ?
-4. Slow Animation
-5. Two Way facing (Horizontal)
-6. Two Way facing (Vertical)
-7. Sprite Kills
-8. Energy Drainer
+0000 0000 | [8] [7] [6] [5] | [4] [3] [2] [1]
+1. Increasing frames if 1, Cycling if 0
+2. Cycling frames if 0, increasing if 1. Just looking at the first bit is enough.
+3. Slow Animation if 1, Fast if 0
+4. Two Way Facing Vertical (Not available in port yet)
+5. Two Way facing Horizontal
+6. ?
+7. Door. Does not indicate whether bonus or exit. In original game, resource Id 0 was always bonus and resource Id 1 was always exit. This seems hardcoded, so looking at this bit is not relevant; just need to look at sprite id and compare to either 0 for bonus, 1 for exit, anything else for other.
+8. Energy Drainer if 1, Normal sprite if 0.
 ```
-
-Most likely two of the '?' refers to bonus and exit doors, and there is also the concept of increasing vs cycling frames to figure out.
+Continuing on the look at the Spaced out level 1000
 
 ```
 [1] MSSpriteData: 
@@ -173,8 +170,6 @@ Most likely two of the '?' refers to bonus and exit doors, and there is also the
 
 - 001D = 29 (Sprite Id)
 - 000A = 2 (Set of flags -> 0000 0000 | 0000 0010)
-                                               |
-                                               +------------- sprite kills
 ```
 
 Next one looks almost like a copy of the first sprite, but no such sprite exists...
@@ -195,8 +190,6 @@ Next one looks almost like a copy of the first sprite, but no such sprite exists
 
 - 000E = 14
 - 000A = 10 (Set of flags -> 0000 0000 | 0000 1010)
-                                              | |
-                   two-way facing ------------+ +------------- sprite kills
 ```
 
 Padding (No more sprites)  
