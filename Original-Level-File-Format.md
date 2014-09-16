@@ -297,13 +297,15 @@ Legend:
 
 0x0091 -> 0x00A0 Hazards   (16 definable hazards)  
 
-0x00A1 -> Conveyer 1: Left (anti-clockwise)  
-0x00A2 -> Conveyer 2: Left  
-0x00A9 -> Conveyer 1: Right (clockwise)
-0x00AA -> Conveyer 2: Right  
+0x00A1 : Conveyer 1: Left (anti-clockwise)  
+0x00A2 : Conveyer 2: Left  
+0x00A9 : Conveyer 1: Right (clockwise)
+0x00AA : Conveyer 2: Right  
 
-0x00B1 -> Collapsible 1  
-0x00B2 -> Collapsible 2  
+0x00B1 : Collapsible 1  
+0x00B2 : Collapsible 2 
+
+0x00C1 -> 0x00CF: Goodies. Hence, goodies are defined in BOTH the sprite data AND the tile data. Both contain the same information.
 ```
 
 ```
