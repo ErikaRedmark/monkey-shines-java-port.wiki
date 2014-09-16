@@ -148,8 +148,8 @@ Below is a Legend (partially verified) of the flags for Subkind. Some items are 
 1. Increasing frames if 1, Cycling if 0
 2. Cycling frames if 0, increasing if 1. Just looking at the first bit is enough.
 3. Slow Animation if 1, Fast if 0
-4. Two Way Facing Vertical (Not available in port yet)
-5. Two Way facing Horizontal
+4. Two Way facing Horizontal
+5. Two Way Facing Vertical (Not available in port yet)
 6. ?
 7. Door. Does not indicate whether bonus or exit. In original game, resource Id 0 was always bonus and resource Id 1 was always exit. This seems hardcoded, so looking at this bit is not relevant; just need to look at sprite id and compare to either 0 for bonus, 1 for exit, anything else for other.
 8. Energy Drainer if 1, Normal sprite if 0.
