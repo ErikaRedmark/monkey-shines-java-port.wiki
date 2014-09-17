@@ -37,6 +37,9 @@ Once the folder is ready, run the translator with the path to the source folder 
 
 If there are any issues, the console will log the error. Some errors are caused by the source folder being malformed. However, it is possible that issues can occur for perfectly valid worlds since not everything translates 100% properly given the differences between the engines. This would be a deficiency in the translator. In the event that occurs, contact me (Erika Redmark) or make a github issue.
 
+## Gotchas
+1. Do not just paste the raw Hex values from ResEdit into a Simple Text document. The document may contain the Hex Stream, but it itself is not the actual binary data (it is text data for each character representing each digit of the hex stream). The raw binary data must be exported or copy-pasted into a file. If this isn't possible and only the Hex can be obtained, a linux program called xxd could assist in converting a hex stream into an actual file made up of that data.
+
 # Completely Manual
 If you have the time, or the world is small enough that it is actually faster to do things manually than load up the translator, there are a few things you must still keep in mind. The resource pack still needs to be created, however the ordering of the sprites, patterns, tiles, etc... doesn't need to be the same (since you will manually be placing the right tiles in the editor anyway). However, there are some more gotchas that must be taken into account.
 
