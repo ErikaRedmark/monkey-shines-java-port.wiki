@@ -16,6 +16,8 @@ As its name implies, it is the most basic translator and requires a good amount 
  - |
  - +--------- lvl_1001.plvl
  - |
+ - +----- <any number of lvl_#.plvl files for each level screen>
+ - |
  - +--------- world_name.wrld [WrLd data, taken from ResEdit]
  - |
  - +--------- world_name.zip [Resource pack, MUST be manually created using other tools]
