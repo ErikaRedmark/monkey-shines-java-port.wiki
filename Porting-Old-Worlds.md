@@ -40,6 +40,8 @@ If there are any issues, the console will log the error. Some errors are caused 
 ## Gotchas
 1. Do not just paste the raw Hex values from ResEdit into a Simple Text document. The document may contain the Hex Stream, but it itself is not the actual binary data (it is text data for each character representing each digit of the hex stream). The raw binary data must be exported or copy-pasted into a file. If this isn't possible and only the Hex can be obtained, a linux program called xxd could assist in converting a hex stream into an actual file made up of that data.
 
+2. Some levels bonus door is set to ID 1, not ID 0. Not sure how the original game told the difference since there isn't anything in subkind to do so. If the first sprite is the exit door, one must go through the translated world in the editor and swap the bonus/exit doors manually.
+
 # Completely Manual
 If you have the time, or the world is small enough that it is actually faster to do things manually than load up the translator, there are a few things you must still keep in mind. The resource pack still needs to be created, however the ordering of the sprites, patterns, tiles, etc... doesn't need to be the same (since you will manually be placing the right tiles in the editor anyway). However, there are some more gotchas that must be taken into account.
 
