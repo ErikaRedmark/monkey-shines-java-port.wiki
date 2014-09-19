@@ -308,6 +308,10 @@ Legend:
 0x00B2 : Collapsible 2 
 
 0x00C1 -> 0x00CF: Goodies. Hence, goodies are defined in BOTH the sprite data AND the tile data. Both contain the same information.
+
+0x00D0 -> 0x00EF : More Scenes. The 0 point for these (0x00D0) should be offset by 0x0039 to get the proper scene id.
+
+Any others are either corrupted artifacts or a possibly unknown implementation of something. Translation will log if it encounters any odd values, and will replace them with blanks in the port.
 ```
 
 ```
