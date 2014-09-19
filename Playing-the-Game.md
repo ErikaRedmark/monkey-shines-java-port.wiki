@@ -12,17 +12,23 @@ _Tip: It may help to press the 'Help' button on the main menu. It currently uses
 
 # Finding a level to play
 
-There are currently three provided worlds in the game. You can download them from the master branch or just access them from the World Selection screen in the game (click the 'Play' button on the main menu)
+All the original levels from the classic game have been ported, although only Spooked and In The Swing have been proven to be beatable (if you beat one of the others let me know!). Access them from the World Selection screen in the game (click the 'Play' button on the main menu)
 
 1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game. It has a haunted theme and is one of the easier levels of the game. It has roughly been playtested and is beatable. Note that there are 6 extra-life goodies right at the start. This is because the game is still in play-testing phase. They will be removed from the final game (or you can remove them yourself using the level editor) eventually.
 
 2. **In The Swing(_Monkey Shines/src/resources/worlds/In The Swing_)**: This was the last level of the original game, although it's probably second in terms of difficulty. It has also been playtested to be beatable.
 
-2. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds eventually slated for the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
+3. **Spaced Out**: A space themed level taking place on the Moon most likely. Probably one of the most challenging levels in the game.
+
+4. **About The House**: A house level with a moderate difficulty all around, and a majour difficulty spike in a few areas.
+
+5. **In The Drink**: A water themed level (no water physics!) with a similar difficulty as About The House, but a smaller world.
+
+6. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds eventually slated for the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
 
 # Playing a level
 
-When loading up the game, you will get a main menu. All buttons are functional except the high scores (for now). Click 'Play Game' button (the one with Bonzo holding a baseball bat) to go to the World Selection screen. Not all the original worlds are listed (still need to be ported) but you can choose from the ones that do exist now, or click 'Other' to load a custom world.
+When loading up the game, you will get a main menu. All buttons are functional except the high scores (for now). Click 'Play Game' button (the one with Bonzo holding a baseball bat) to go to the World Selection screen.
 
 # Ending a level
 
