@@ -12,7 +12,7 @@ _Tip: It may help to press the 'Help' button on the main menu. It currently uses
 
 # Finding a level to play
 
-All the original levels from the classic game have been ported, although only Spooked and In The Swing have been proven to be beatable (if you beat one of the others let me know!). Access them from the World Selection screen in the game (click the 'Play' button on the main menu)
+All the original levels from the classic game have been ported as of version 0.3.1, although only Spooked and In The Swing have been proven to be beatable (if you beat one of the others let me know!). Access them from the World Selection screen in the game (click the 'Play' button on the main menu)
 
 1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game. It has a haunted theme and is one of the easier levels of the game. It has roughly been playtested and is beatable. Note that there are 6 extra-life goodies right at the start. This is because the game is still in play-testing phase. They will be removed from the final game (or you can remove them yourself using the level editor) eventually.
 
