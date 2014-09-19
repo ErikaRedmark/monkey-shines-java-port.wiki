@@ -46,7 +46,7 @@ There are other rough edges as well, but the above one is the main one to watch 
 
 # Work in Progress
 
-As far as I (Erika Redmark) am concerned, this game is in Alpha. There are a few more tweaks that need to still be made to things like damage amounts, speed, etc... to make it play like the original. There are probably yet-undiscovered bugs. And of course there is a lot more work to do in the main menu system to make this game feel like a real game. Please give any (constructive) feedback to maniacmonkeyinspace@gmail.com
+As far as I (Erika Redmark) am concerned, this game is moving into Beta with the introduction of all the main worlds. There are probably yet-undiscovered bugs, and the level editor needs some retooling to be a little more user friendly. Please give any (constructive) feedback to maniacmonkeyinspace@gmail.com
 
 # Original Game Fun Glitch (Windows)
 
