@@ -53,7 +53,7 @@ All sounds are in .ogg format. *Please Note that due to an unknown issue with th
 * **extraLife.ogg:** _Will be removed_
 * **lastBlueKey.ogg:** Plays when bonzo has grabbed the last blue key, indicating the bonus door is open.
 * **lastRedKey.ogg:** Plays when bonzo has grabbed the last red key, indicating the exit door is open.
-* **levelFinishedScreen.ogg:** Plays during the score tally when a level is properly beaten.
+* **levelFinishedScreen.ogg:** Plays during the score tally when a level is properly beaten. Currently, however, an unmodifiable original version called 'scoreTally.ogg' in the .jar plays instead of this.
 * **powerupExtraLife.ogg:** Plays when bonzo grabs an extra life powerup.
 * **powerupFade.ogg:** Plays when bonzo's powerup starts fading, to alert the player that the powerup will cease functioning soon. Only applies to shield, wing, and multiplier powerups.
 * **powerupShield.ogg:** Plays when bonzo grabs the shield powerup.
