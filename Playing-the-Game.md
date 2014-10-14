@@ -2,11 +2,9 @@ To those unfamiliar with Monkey Shines, it is a basic platformer, focused on exp
 
 The game is not forgiving: the most common foes will kill Bonzo on contact. Few (almost exclusively bees) will just harm his health. There is no way to actually take out an enemy. Avoiding them is the only option.
 
-Collecting all the red keys in a level opens the exit door somewhere; it's up to you to find it. The current version of the game will just end and go back to main menu when the exit door is found. Eventually this will go to a score screen.
+Collecting all the red keys in a level opens the exit door somewhere; it's up to you to find it. Finishing a level tallies a high score and allows you to enter your name
 
 Collecting all the blue keys in a level opens up a bonus door. Once again, you are required to find it yourself. Entering a bonus door goes to a mostly harmless area with lots of fruit.
-
-This is not meant to be a comprehensive guide. Whilst the final product is known (since this is a port) the port itself is not done, and since things may change rapidly for still a good while this guide mostly focuses on the basics.
 
 _Tip: It may help to press the 'Help' button on the main menu. It currently uses the help screen from the original game but is still accurate for this port and can describe gameplay things pretty quickly._
 
@@ -24,11 +22,11 @@ All the original levels from the classic game have been ported as of version 0.3
 
 5. **In The Drink**: A water themed level (no water physics!) with a similar difficulty as About The House, but a smaller world.
 
-6. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds eventually slated for the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
+6. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds in the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
 
 # Playing a level
 
-When loading up the game, you will get a main menu. All buttons are functional except the high scores (for now). Click 'Play Game' button (the one with Bonzo holding a baseball bat) to go to the World Selection screen.
+When loading up the game, you will get a main menu. Click 'Play Game' button (the one with Bonzo holding a baseball bat) to go to the World Selection screen.
 
 # Ending a level
 
@@ -39,8 +37,6 @@ A level ends when you either get to the exit door, lose your lives, or press the
 The provided level editor can be used to create worlds. At this moment in time, it IS _critical_ feature complete. This means that, barring unforeseen bugs, you should be able to make every world from the original game if you so had time. There are a few exploited glitches in a few custom worlds for Monkey Shines (such as hazards that don't kill Bonzo, like the rain in Cory's Storm Keep) that aren't available yet in the engine, but the main, core mechanics do exist to make complete worlds.
 
 There are a few clunky mechanics to the world editor one should be aware of:
-
-1. Defining Hazards: The current interface is very bad. It works, but could be made a lot cleaner and better. You must hit apply changes before selecting another hazard or the settings won't save.
 
 There are other rough edges as well, but the above one is the main one to watch out for.
 
