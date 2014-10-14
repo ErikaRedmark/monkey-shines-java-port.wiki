@@ -16,9 +16,9 @@ The .jar is effectively the main application that you will run to play the game 
 
 3. Open a terminal/command window and navigate to the directory that you downloaded the .jar file to.
 
-4. For the game, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.MonkeyShines`. As stated by step 2, you can also just double click to do this.
+4. For the game, run `java -cp "Monkey Shines_v#.#.#.jar" org.erikaredmark.monkeyshines.MonkeyShines`, replacing the '#' with the version you downloaded. As stated by step 2, you can also just double click to do this.
 
-5. For the level editor, run `java -cp monkey_shines-0.1-SNAPSHOT-jar-with-dependencies.jar org.erikaredmark.monkeyshines.editor.LevelEditor`
+5. For the level editor, run `java -cp "Monkey Shines_v#.#.#.jar" org.erikaredmark.monkeyshines.editor.LevelEditor`
 
 ## Getting Started: The fairly quick way
 You can compile the code and create the .jar yourself. You will need to download and set up Maven to do so
