@@ -26,9 +26,13 @@ As its name implies, it is the most basic translator and requires a good amount 
 The lvl_### files are to be the binary data taken from ResEdit for the .plvl resource indicated by the number. The world_name.wrld is the same concept, but for the sole .WrLd resource. Finally, the .zip resource pack must be created from scratch using other tools. ResEdit can be used to extract graphics easily, but Sounds and Music in MADH format may require additional tools like PlayerPro to export into a better format (either directly to .ogg or to a format that allows another tool like Audacity to convert to .ogg)
 
 Some things to keep in mind when making the resource pack:
+
 1. Order is important! The tilesheets should contain the solids, thrus, scenes, etc... in the same order as they are in the original. This isn't too difficult to do and is probably the natural thing to do given how easy it it.
+
 2. Order must be maintained for sprites as well. Make sure that sprite0, sprite1, sprite2... etc are all ordered in the same way they appear in ResEdit.
+
 3. Order must be maintained for ppat patterns also.  Make sure pattern0, pattern1, pattern2... etc are all ordered the same way they appear in ResEdit.
+
 4. Original Monkey Shines levels did not have full screen backgrounds. It is **not ** required to add a placeholder.
 
 Once the folder is ready, run the translator with the path to the source folder you created, for example:
