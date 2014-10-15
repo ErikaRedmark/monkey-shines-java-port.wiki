@@ -27,7 +27,7 @@ The lvl_### files are to be the binary data taken from ResEdit for the .plvl res
 
 Some things to keep in mind when making the resource pack:
 
-1. Order is important! The tilesheets should contain the solids, thrus, scenes, etc... in the same order as they are in the original. This isn't too difficult to do and is probably the natural thing to do given how easy it it.
+1. Order is important! The tilesheets should contain the solids, thrus, scenes, etc... in the same order as they are in the original. This isn't too difficult to do and is probably the natural thing to do given how easy it is.
 
 2. Order must be maintained for sprites as well. Make sure that sprite0, sprite1, sprite2... etc are all ordered in the same way they appear in ResEdit.
 
