@@ -1,12 +1,12 @@
-To those unfamiliar with Monkey Shines, it is a basic platformer, focused on exploration and finding all the keys required to exit a world (also, not dying). Worlds are more similar to Castlevania or Metroid than things like Mario: The world is composed of many 'screens', and moving between screens moves between sections of the world. Your character, Bonzo, depending on the design of a level may be travelling and backtracking quite a lot through these sections. The game requires a good sense of direction and some strategy in how you choose to go through a level, as there are many possible paths you can take, and which order they are done in can affect how quickly you can get through the level, or how much score you can accumulate before completing it.
+To those unfamiliar with Monkey Shines, it is a basic platformer, focused on exploration. The goal is to find all the red keys in a world and then leave via the exit door, collecting as much fruit as possible for score. Worlds are more similar to Castlevania or Metroid than things like Mario: The world is composed of many 'screens', and moving between screens moves between sections of the world. Your character, Bonzo, depending on the design of a level may be travelling and backtracking quite a lot through these sections. The game requires a good sense of direction and some strategy in how you choose to go through a level, as there are many possible paths you can take, and which order they are done in can affect how quickly you can get through the level, or how much score you can accumulate before completing it, or some combination of the above.
 
-The game is not forgiving: the most common foes will kill Bonzo on contact. Few (almost exclusively bees) will just harm his health. There is no way to actually take out an enemy. Avoiding them is the only option.
+The game is not forgiving: the most common foes will kill Bonzo on contact. Few (only bees in the original worlds) will just harm his health. There is no way to actually take out an enemy. Avoiding them is the only option.
 
-Collecting all the red keys in a level opens the exit door somewhere; it's up to you to find it. Finishing a level tallies a high score and allows you to enter your name
+Collecting all the red keys in a level opens the exit door somewhere; it's up to you to find it. Finishing a level tallies a high score and allows you to enter your name.
 
-Collecting all the blue keys in a level opens up a bonus door. Once again, you are required to find it yourself. Entering a bonus door goes to a mostly harmless area with lots of fruit.
+Collecting all the blue keys in a level opens up a bonus door. Once again, you are required to find it yourself. Entering a bonus door takes you to a mostly harmless area with lots of fruit.
 
-_Tip: It may help to press the 'Help' button on the main menu. It currently uses the help screen from the original game but is still accurate for this port and can describe gameplay things pretty quickly._
+_Tip: It may help to press the 'Help' button on the main menu. It currently uses the help screen from the original game but is still accurate for this port and can describe game-play specific things pretty quickly._
 
 # Finding a level to play
 
@@ -24,10 +24,6 @@ All the original levels from the classic game have been ported as of version 0.3
 
 6. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds in the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
 
-# Playing a level
-
-When loading up the game, you will get a main menu. Click 'Play Game' button (the one with Bonzo holding a baseball bat) to go to the World Selection screen.
-
 # Ending a level
 
 A level ends when you either get to the exit door, lose your lives, or press the 'escape' key. 
@@ -36,9 +32,7 @@ A level ends when you either get to the exit door, lose your lives, or press the
 
 The provided level editor can be used to create worlds. At this moment in time, it IS _critical_ feature complete. This means that, barring unforeseen bugs, you should be able to make every world from the original game if you so had time. There are a few exploited glitches in a few custom worlds for Monkey Shines (such as hazards that don't kill Bonzo, like the rain in Cory's Storm Keep) that aren't available yet in the engine, but the main, core mechanics do exist to make complete worlds.
 
-There are a few clunky mechanics to the world editor one should be aware of:
-
-There are other rough edges as well, but the above one is the main one to watch out for.
+The editor is still a work in progress, and was mainly designed just to get worlds working to test the engine. Nevertheless, it is improving and is becoming easier to use.
 
 # Work in Progress
 
