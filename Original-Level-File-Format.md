@@ -1,7 +1,8 @@
-This is an ongoing collection of information attempting to understand the old file format. Since there are many addon levels available, and possibly many more, it becomes unfeasible to re-create manually each world. The idea is to build some kind of importer to recreate the levels automatically from the raw level data (preferably as it is stored in the .msh windows format files (which is the resource fork bundled together so it could exist on systems without such a fork) and the .rsrc created when dragging a file to a windows machine from Sheep Shaver (very similiar concept although different method and format). The plan is twofold:
+This is an ongoing collection of information attempting to understand the old file format. Since there are many addon levels available, and possibly many more, it becomes unfeasible to re-create manually each world. The idea is to build some kind of importer to recreate the levels automatically from the raw level data. Raw level data can be:
 
-1. Understand and interpret the binary format of the .Plvl and .WrLd resource forks. **This is done**
-2. Be able to find the .WrLd resource and the .Plvl resources (associated with the proper levels) within the .msh file and/or the file generated automatically by SheepShaver for preserving resource forks. **This has yet to be done**
+1. The actual Resource Fork. Some compatible programs (such as the SheepShaver emulator) will break a single file from the Mac system into two, one representing the data fork, and the other representing the resource fork. The resource fork file follows the specifications of a resource fork type outlined in the [Macintosh Toolbox Reference](https://developer.apple.com/legacy/library/documentation/mac/pdf/MoreMacintoshToolbox.pdf#page=151). An example of this is the file created in the .rsrc folder when transferring files using SheepShaver emulator. At the time (although not in an official release) a translator is coded and testing to be mostly working using this format.
+
+2. The .msh windows format files, whose file structure is really, really similar to an actual Resource Fork, but has differences that prevent it from being understood by utilities that assume a Macintosh Resource Fork format. It was most likely translated using a proprietary form. No translator currently exists for this file format.
 
 # Common
 
