@@ -29,7 +29,7 @@ First 5 values are shorts:
 
 Note that the bonus door level is where the bonus door is located OUTSIDE of the bonus room, not the actual bonus screen which was ALWAYS 10000. This field is not required because of this... bonus room was always 10000, and after applying level inversion rules (port levels go +100 up -100 down, original levels are backwards) that turns out to be level -8000. Nothing special about that number just the way the math worked out.
 
-This is an array of size 16. Death Animations for each hazard: 1 is burn, 2 is electrocute. Assuming 0 is normal death and 3 is bee sting. One of these has to mean Non-Lethal, since non-lethal hazards exist in some addon worlds (Corys Storm Keep rain, for instance)
+This is an array of size 16. Death Animations for each hazard: 1 is burn, 2 is electrocute. 0 is special; it means no death (a harmless hazard). This was a quirk of the original game but is a dedicated concept in the port. 3 and 4 are most likely bee sting and normal death.
 
 `.[0]  = 0001 =   1  - Bomb (Burns bonzo)`  
 `.[1]  = 0001 =	1  - Bomb (Burns bonzo)`  
