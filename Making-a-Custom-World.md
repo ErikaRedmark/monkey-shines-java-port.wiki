@@ -175,3 +175,75 @@ For each level, Bonzo has a 'starting location'. This defaults to 0,0 (top left)
 1. Level 1000: Gameplay always starts here, so the starting location defined here is essentially the true starting location for the world.
 2. Bonus Level and Levels with Bonus Doors: If a level is defined as a bonus level, then Bonzo always transports to that level at the specified starting location. Likewise, when returning from the bonus level to the level that contained the bonus door he originally entered, he will be placed at the starting location.
 3. Respawn: The Respawn rules are a bit complex and may require modification. At a basic level, when Bonzo dies he must respawn somewhere, preferably somewhere safe. The game backtracks through levels and locations he was to find a place to respawn him, typically based on where he was. In cases where this algorithm fails, the last resort is to place him a starting location on either the screen he died on or a past screen.
+
+## Final Touchups for Level Editing
+There are a few more assorted functions for editing levels.
+
+### Background
+Go to Screens->Change Background... to modify the background used for that level
+
+### Copy/Paste
+A level can be copied, wholesale, to another location. This can help when re-arranging large parts of the world without having to recreate the levels from scratch at different locations. Go to Screens->Copy Screen To... and select the source level (defaults to the current level) and the destination level to copy to. If the destination already exists, a dialog will ask you if you are sure before continuing. Copying over an existing level basically will delete the original, so be careful.
+
+### Reset Screen
+Resets the screen as if Bonzo just entered the screen. When editing, Sprite movements and hazard animations (along with other animations) can become out-of-sync. Adding sprites to a level whilst other sprites are moving will create a false picture of that the screen will look at when initially loaded. Use this typically after editing sprites to get an idea how their movements synchronise.
+
+### Author, Author
+A level can have an author information embedded into it. Go to Special->Author... and type whatever information you want to embed in the level about yourself (intended mostly for your name).
+
+## Templates
+Templates are a completely new concept that was not in the original level editor, and may be a bit complicated to use at first. The intention is to make editing levels easier when dealing with multi-blocks. For example, look at the trees in 'In The Swing' or even the left-right side blocks in 'In The Drink' that make up the majority of the levels. These are tiles that are designed to go together. They don't always, but in most cases they do. Templates allow you to define a set of tiles to be drawn together, at once, that can then be selected as a brush and painted whole-cloth onto a level.
+
+Templates are saved separately from the world, as they are not part of the actual game, but rather meta-data for the level editor. They are intended only to help design levels quicker.
+
+Each world has it's own template entry. When creating templates, a file will be created in the same folder as the Level Editor. It is important to not move or delete this file (or move the level editor to another folder on the computer) to keep the templates you define for your worlds.
+
+The Template palette has two primary sections: The left side which is a list of all the templates you have defined, and the right side for creating new templates and editing existing ones.
+
+To create a new template:
+1. Check the button underneath the mini tilemap editor for the word 'Save'. If it says 'Overwrite' then click the 'New' button for a new template.
+2. Use the standard palette you would normally use for editing the level, but instead draw into that mini tilemap editor. You **cannot** draw Goodies or define Sprites here.
+3. To change the size of the tilemap, use the arrows on all sides. The arrows either expand in that direction, or contract in that direction.
+4. Click 'Save' under the tilemap to create a new template.
+5. Click 'Save Templates' in the bottom of the palette to write the changes to the preferences file.
+
+To edit an existing template:
+1. Click 'Edit' on the bottom of the palette.
+2. Click on the template you wish to edit.
+3. The mini-tilemap should be initialised to that template and can be modified. The button will change from 'Save' to 'Overwrite'
+4. Make modifications and click 'Overwrite'
+    1. At any time you can click 'Edit' and a new template, or 'New', to destroy changes you are making.
+5. Click 'Save Templates' to write out changes.
+
+To draw a template:
+1. Ensure that none of the buttons at the bottom are 'stuck' (Edit and Remove) otherwise clicking a template will have the wrong effect.
+2. Click the template you want to draw to the level.
+3. Draw the template to the level as you would draw any other tile. Template drawing starts at the top-left of the template.
+
+To delete a template:
+1. Click 'Remove'.
+2. Click the template to delete.
+3. Click 'Save Templates to write out changes.
+
+When creating a new template, keep in mind: the size of the tilemap editor is not always the size a template will be created as. Extra space on the top and left of your actual tiles is part of the template, but extra space to the right and bottom is clipped when the template is saved. For example, lets pretend we have a template that is just two tiles, a left and right side of some solid tile. | | is an empty space, |X| is a tile:
+
+`
+|x|x| |
+| | | |
+| | | |
+`
+
+The tilemap is 3x3, but the template created is 2x1. The extra rows and cols are removed because they are not needed. Contrast this with:
+
+`
+| | | |
+| |x|x|
+| | | |
+`
+
+The tile map is 3x3, and the template created will be 3x2. The extra row at the top is preserved, as is the extra column to the left. The only thing clipped is the bottom.
+
+Point is: Start your template at the top-left unless extra space is intended.
+
+## Final Editor Words
+Save early and often, and keep backups of your work. 
