@@ -122,7 +122,7 @@ y +------------------
 Before moving on, some important notes on movement:
 
 1. If a sprite defines NO velocity in either direction (basically both zero), then the Top-Left(X) and (Y), and the width and height, are all **irrelevant**. It won't be moving so it needs not a defined rectangle to move within. 
-2. If a sprite defines one velocity but not the other, than the axis perpendicular to the axis of the define velocity is irrelevant. For example, if x velocity (left and right) is defined, then Top-Left(X) and Width must be defined to give the horizontal bounds of the movement. However, Top-Left(Y) and Height are irrelevant. Since the sprite will not be moving up and down, it doesn't matter what these values are (they could even be zero) as the sprite will never need to be bounded by up-down since it will never move like that. This applies to defining only y velocity as well (although in that case, it would be Top-Left(X) and width that would become irrelevant).
+2. If a sprite defines one velocity but not the other, than the axis perpendicular to the axis of the defined velocity is irrelevant. For example, if x velocity (left and right) is defined, then Top-Left(X) and Width must be defined to give the horizontal bounds of the movement. However, Top-Left(Y) and Height are irrelevant. Since the sprite will not be moving up and down, it doesn't matter what these values are (they could even be zero) as the sprite will never need to be bounded by up-down since it will never move like that. This applies to defining only y velocity as well (although in that case, it would be Top-Left(X) and width that would become irrelevant).
 3. If a sprite has a defined bounding box and a non-zero velocity in at least one axis, but it's starting location is *outside* of the bounding box, it will unconditionally move towards the bounding box (even if the initial velocity is defined for the opposite direction. As with point 2, if only one of the velocities is defined, it will move towards, and then be bounded by, the bounding box coordinates for only that axis.
 4. [Technical] The bounding box refers to the entire body of the sprite, not just the top-left pixel of the sprite. Basically, if a rectangle is defined as 100,100 with a width and height of 40, the sprite cannot move, as sprites themselves are 40x40. Smaller sizes will also constrain movement.
 
@@ -138,7 +138,7 @@ From Top to Bottom, the four selection boxes to the right of Id are:
 
 2. Animation Speed: A sprite can transition between frames normally (*Normal Animation*) or at a reduced rate (*Slow Animation*).
 
-3. Forced Direction: This is rarely relevant and should normally be left alone. This basically means that if a sprite has two direction defined (a sprite sheet with two rows) it will only use one direction or the other, regardless of what direction it is moving. This is typically used for sprites that need to face one direction and their velocities would otherwise never cause them to hit a bounding box and reverse (for example, two bees, one facing left and another facing right, but moving up and down guarding a platform). Check the 'Forced Direction' checkbox to use this feature, then select whether to use *Right/Up* (first row) or *Left/Down* (second row) for the sprite. This field is irrelevant for sprites that only define one row of animation.
+3. Forced Direction: This is rarely relevant and should normally be left alone. This basically means that if a sprite has two directions defined (a sprite sheet with two rows) it will only use one direction or the other, regardless of what direction it is moving. This is typically used for sprites that need to face one direction and their velocities would otherwise never cause them to hit a bounding box and reverse (for example, two bees, one facing left and another facing right, but moving up and down guarding a platform). Check the 'Forced Direction' checkbox to use this feature, then select whether to use *Right/Up* (first row) or *Left/Down* (second row) for the sprite. This field is irrelevant for sprites that only define one row of animation.
 
 4. Two Sets Type: This is only enabled if the sprite has two rows of animation defined. The first row of animation can either be the sprite moving right or moving up, and the second row is either the sprite moving left or moving down. This determines which of two possibilities to take, which controls when the sprite change animation rows (whether it be because of switching direction on the horizontal axis, or switching direction on the vertical axis. *Two Sets Horizontal* is the default and causes animation row switching for bouncing off the left and right bounds, and *Two Sets Vertical* causes animation row switching for bounding off the top and bottom bounds. [Trivia: Whilst the original game provided capability for two sets vertical, no original levels ever used that feature.]
 
@@ -163,11 +163,12 @@ Creating a bonus level entails three things:
 2. Specifying the id of the bonus level in Special->Set Bonus Screen...
 3. Creating sprites of type 'Bonus Door' to allow Bonzo to transport to the bonus screen and back.
 
-Bonus doors have a similar property to exit doors; they are all invisible until the last blue key is collected. At that point, all Bonus doors become active. What they do when Bonzo touches them depends on the circumstances. If Bonzo has not yet gone through a bonus door, then touching one will transport him to the bonus screen (at the defined starting location, see 'Starting Location Placement' for more information). Once he has transported to the bonus screen, touching a bonus door will now transport him back to the screen which contained the bonus door that he touched originall (also at the defined starting location).
+Bonus doors have a similar property to exit doors; they are all invisible until the last blue key is collected. At that point, all Bonus doors become active. What they do when Bonzo touches them depends on the circumstances. If Bonzo has not yet gone through a bonus door, then touching one will transport him to the bonus screen (at the defined starting location, see 'Starting Location Placement' for more information). Once he has transported to the bonus screen, touching a bonus door will now transport him back to the screen which contained the bonus door that he touched originally (also at the defined starting location).
 
 Essentially, Bonzo has two states, in the bonus level, and not in the bonus level. Going through a bonus door swaps those states and transports Bonzo either to the bonus level, or to the level with the door he originally went through. If the bonus level connects to the main level... this can cause weird situations, so it is probably a good idea to not have the two sections of the world connect.
 
 Some Notes:
+
 1. A level is not limited to just 2 bonus doors (the bonus level entrance and exit). There can be any number of doors, and they are subject to the above rules. Any door in the main world will transport Bonzo to the bonus level. Any door in the bonus level will return Bonzo back to the *same* Bonus door he originally used to get in.
 2. If a bonus level is provided, it is probably a good idea, for gameplay reasons, to have a way out. This means at least one bonus door to get in, and one bonus door to get out.
 3. If somehow the bonus level specified in Special->Set Bonus Screen... refers to a non-existent level (it was deleted or it was never set from the default) touching a bonus door will do nothing. This is better than a crash but is probably not useful in any way.
@@ -177,7 +178,7 @@ For each level, Bonzo has a 'starting location'. This defaults to 0,0 (top left)
 
 1. Level 1000: Gameplay always starts here, so the starting location defined here is essentially the true starting location for the world.
 2. Bonus Level and Levels with Bonus Doors: If a level is defined as a bonus level, then Bonzo always transports to that level at the specified starting location. Likewise, when returning from the bonus level to the level that contained the bonus door he originally entered, he will be placed at the starting location.
-3. Respawn: The Respawn rules are a bit complex and may require modification. At a basic level, when Bonzo dies he must respawn somewhere, preferably somewhere safe. The game backtracks through levels and locations he was to find a place to respawn him, typically based on where he was. In cases where this algorithm fails, the last resort is to place him a starting location on either the screen he died on or a past screen.
+3. Respawn: The Respawn rules are a bit complex and may require modification. At a basic level, when Bonzo dies he must respawn somewhere, preferably somewhere safe. The game backtracks through levels and locations he was to find a place to respawn him, typically based on where he was. In cases where this algorithm fails, the last resort is to place him at a starting location on either the screen he died on or a past screen.
 
 ## Final Touchups for Level Editing
 There are a few more assorted functions for editing levels.
@@ -204,6 +205,7 @@ Each world has it's own template entry. When creating templates, a file will be 
 The Template palette has two primary sections: The left side which is a list of all the templates you have defined, and the right side for creating new templates and editing existing ones.
 
 To create a new template:
+
 1. Check the button underneath the mini tilemap editor for the word 'Save'. If it says 'Overwrite' then click the 'New' button for a new template.
 2. Use the standard palette you would normally use for editing the level, but instead draw into that mini tilemap editor. You **cannot** draw Goodies or define Sprites here.
 3. To change the size of the tilemap, use the arrows on all sides. The arrows either expand in that direction, or contract in that direction.
@@ -211,6 +213,7 @@ To create a new template:
 5. Click 'Save Templates' in the bottom of the palette to write the changes to the preferences file.
 
 To edit an existing template:
+
 1. Click 'Edit' on the bottom of the palette.
 2. Click on the template you wish to edit.
 3. The mini-tilemap should be initialised to that template and can be modified. The button will change from 'Save' to 'Overwrite'
@@ -219,11 +222,13 @@ To edit an existing template:
 5. Click 'Save Templates' to write out changes.
 
 To draw a template:
+
 1. Ensure that none of the buttons at the bottom are 'stuck' (Edit and Remove) otherwise clicking a template will have the wrong effect.
 2. Click the template you want to draw to the level.
 3. Draw the template to the level as you would draw any other tile. Template drawing starts at the top-left of the template.
 
 To delete a template:
+
 1. Click 'Remove'.
 2. Click the template to delete.
 3. Click 'Save Templates to write out changes.
