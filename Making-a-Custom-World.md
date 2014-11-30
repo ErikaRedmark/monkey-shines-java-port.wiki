@@ -98,7 +98,7 @@ A Sprite lives inside of a rectangle. Each sprite defines three main properties 
 2.  Where it lives (a rectangle)
 3.  How fast it moves (a velocity)
 
-A sprite will start at some location in the level. If it has any velocity, it will start moving in the given direction, switching directions if it hits the edge of it's living rectangle. All locations are specified in pixels, not tiles. As a result, sprites can partway between other tiles.
+A sprite will start at some location in the level. If it has any velocity, it will start moving in the given direction, switching directions if it hits the edge of it's living rectangle. All locations are specified in pixels, not tiles. As a result, sprites can be partway between other tiles.
 
 ### The Sprite Editor
 
@@ -115,7 +115,7 @@ y +------------------
 ```
 
 1. Top-Left(X) and (Y): Location of the top-left part of the rectangle that the sprite will live in. Basically, the sprite can go as high as y and as far left as x before having to bonce back.
-2. Width and Height: High wide and high the rectangle will be. Together with Top-Left, this defines the entire rectangle.
+2. Width and Height: How wide and high the rectangle will be. Together with Top-Left, this defines the entire rectangle.
 3. Start (X) and Start (Y): The x and y location that a sprite starts at.
 4. Velocity (X) and (Y): How fast and in what direction the sprite will initially be moving. Whilst direction will change in the course of the game, the speed will remain constant.
 
