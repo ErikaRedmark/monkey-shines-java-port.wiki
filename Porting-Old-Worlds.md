@@ -1,7 +1,7 @@
 There are two ways of porting worlds: Manually, or with assistance of an automatic translator taking the original Monkey Shines world data.
 
 # Resource Packs
-All translators will translate level and world data, NOT graphics or sounds. Hence, each world you wish to translate must have a resource pack manually created. See [[Resource Packs]] for more information. Here are some things to keep in mind when using a translator:
+All translators will translate level and world data, NOT graphics or sounds. Technically, this means translators handle Plvl and WrLd data, but none of the others like PICT, ppat, MADH, and clut(clut is not relevant anymore anyways). Hence, each world you wish to translate must have a resource pack manually created. See [[Resource Packs]] for more information. Here are some things to keep in mind when using a translator:
 
 1. Order is important! The tilesheets should contain the solids, thrus, scenes, etc... in the same order as they are in the original. This isn't too difficult to do and is probably the natural thing to do given how easy it is.
 
