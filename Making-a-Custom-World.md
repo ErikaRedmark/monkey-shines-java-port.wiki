@@ -29,8 +29,10 @@ After assembling your resource pack (or picking one to re-use), this is your nex
 
 It is at this point, when creating a new level, that you can select a checkbox that asks if you want to use the default resource pack. Doing so allows you to quickly get started designing the level (the resource pack is copied to the new folder for the world so you can always modify it). Otherwise, select the resource pack .zip file you want to use (which will ALSO be copied into the new world folder).
 
-# Saving:
+## Saving:
 Go to File->Save to save your world. Worlds are always saved to their .world file in the respective folder. I mention this first because save early, save often, don't lose your work. And make backup copies too. Just to be safe.
+
+## The Editor Overview
 
 ~TODO insert some screenshots of the editor so it is easier to reference different tools.~
 
