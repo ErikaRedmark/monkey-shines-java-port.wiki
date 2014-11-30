@@ -87,5 +87,55 @@ This screen shows, on the left, a graphic of each hazard defined in the level. N
 
 To modify a hazard, click on the one you with to modify, and on the right side an editor will appear. From here, you can indicate the death type, whether the hazard explodes, or a special checkbox indicating a hazard should be harmless. Changes are automatically applied when the dialog is closed.
 
-# Sprites
+## Sprites
 Sprites are the most complicated component to add to a world. A sprite is essentially an animating whatever that bounces around the level in some fashion. When adding a new sprite, the dialog that appears can be intimidating. First, a high level discussion of what Sprites are and their properties before delving into the sprite editor dialog.
+
+A Sprite lives inside of a rectangle. Each sprite defines three main properties in terms of movement:
+
+1.  Where it starts (a point)
+2.  Where it lives (a rectangle)
+3.  How fast it moves (a velocity)
+
+A sprite will start at some location in the level. If it has any velocity, it will start moving in the given direction, switching directions if it hits the edge of it's living rectangle. All locations are specified in pixels, not tiles. As a result, sprites can partway between other tiles.
+
+### The Sprite Editor
+
+When editing an existing sprite, or adding a new sprite, a sprite editor dialog will appear. We'll go through each field one at a time. It isn't as intimidating as it looks, and in many cases, some fields will not be relevant. This documentation assumes knowledge of the Cartesian Coordinate System when I talk about x and y positions. The primary difference between this game and a standard coordinate system is that the 0,0 point is the top-left of the playable area, but going **down** has **increasing** y levels.
+`
++ x  0  1  2  3  4  5
+y +------------------
+0 |  
+1 |  
+2 |
+3 |
+4 |
+5 |
+`
+
+1. Top-Left(X) and (Y): Location of the top-left part of the rectangle that the sprite will live in. Basically, the sprite can go as high as y and as far left as x before having to bonce back.
+2. Width and Height: High wide and high the rectangle will be. Together with Top-Left, this defines the entire rectangle.
+3. Start (X) and Start (Y): The x and y location that a sprite starts at.
+4. Velocity (X) and (Y): How fast and in what direction the sprite will initially be moving. Whilst direction will change in the course of the game, the speed will remain constant.
+
+Before moving on, some important notes on movement:
+1. If a sprite defines NO velocity in either direction (basically both zero), the the Top-Left(X) and (Y), and the width and height, are all **irrelevant**. It won't be moving so it needs not a defined rectangle to move within. 
+2. If a sprite defines one velocity but not the other, than the axis perpendicular to the axis of the define velocity is irrelevant. For example, if x velocity (left and right) is defined, then Top-Left(X) and Width must be defined to give the horizontal bounds of the movement. However, Top-Left(Y) and Height are irrelevant. Since the sprite will not be moving up and down, it doesn't matter what these values are (they could even be zero) as the sprite will never need to be bounded by up-down since it will never move like that. This applies to defining only y velocity as well (although in that case, it would be Top-Left(X) and width that would become irrelevant).
+3. If a sprite has a defined bounding box and a non-zero velocity in at least one axis, but it's starting location is *outside* of the bounding box, it will unconditionally move towards the bounding box (even if the initial velocity is defined for the opposite direction. As with point 2, if only one of the velocities is defined, it will move towards, and then be bounded by, the bounding box coordinates for only that axis.
+4. [Technical] The bounding box refers to the entire body of the sprite, not just the top-left pixel of the sprite. Basically, if a rectangle is defined as 100,100 with a width and height of 40, the sprite cannot move, as sprites themselves are 40x40. Smaller sizes will also constrain movement.
+
+Beyond movement, we get the sprite properties, which are simpler to understand. Here are the rest of the options in the Sprite Editor dialog.
+
+1.  Sprite Type: This is the first selection box (right under the velocities fields). It determines how the Sprite should behave. Most sprites are instant kill. In general, only Bees are health drainers (this was done so as not to surprise players) but any sprite can be a health drainer technically. The other two types are Bonus Door and Exit Door, which will be explained later, but the general gist is that Exit Doors appear after all red keys are collected and end the level. Bonus Doors appear after all Blue Keys are collected and either transport Bonzo to the bonus room or back to where he entered the bonus room (depending on what door he entered: more details on that later). The final type is unique to the port and was not in the original: A sprite can be harmless. There were some glitches that could be exploited in the original to do this trick. A harmless sprite, as it's name entails, cannot hurt Bonzo.
+
+2. Id: This basically says which graphic to use. There will be as many ids as there are sprite graphics for your world. A little animation will show you which sprite graphic you are using.
+
+From Top to Bottom, the four selection boxes to the right of Id are:
+
+1. Animation Type: All sprites have 8 frames of animation, numbered 0-7. *Increasing Frames* means that when a sprite hits frame 7, it goes down to frame 0 and then goes back up to frame 7, back and forth. Basically, it goes between frames 0-1-2-3-4-5-6-7-6-5-4-3-2-1-0-1-2-3... etc. *Cycling Frames* indicates that a sprite animation jumps back to frame 0 from frame 7, which goes like 0-1-2-3-4-5-6-7-0-1-2-3-4-5-6-7-0-1... etc.
+
+2. Animation Speed: A sprite can transition between frames normally (*Normal Animation*) or at a reduced rate (*Slow Animation*).
+
+3. Forced Direction: This is rarely relevant and should normally be left alone. This basically means that if a sprite has two direction defined (a sprite sheet with two rows) it will only use one direction or the other, regardless of what direction it is moving. This is typically used for sprites that need to face one direction and their velocities would otherwise never cause them to hit a bounding box and reverse (for example, two bees, one facing left and another facing right, but moving up and down guarding a platform). Check the 'Forced Direction' checkbox to use this feature, then select whether to use *Right/Up* (first row) or *Left/Down* (second row) for the sprite. This field is irrelevant for sprites that only define one row of animation.
+
+4. Two Sets Type: This is only enabled if the sprite has two rows of animation defined. The first row of animation can either be the sprite moving right or moving up, and the second row is either the sprite moving left or moving down. This determines which of two possibilities to take, which controls when the sprite change animation rows (whether it be because of switching direction on the horizontal axis, or switching direction on the vertical axis. *Two Sets Horizontal* is the default and causes animation row switching for bouncing off the left and right bounds, and *Two Sets Vertical* causes animation row switching for bounding off the top and bottom bounds. [Trivia: Whilst the original game provided capability for two sets vertical, no original levels ever used that feature.]
+
