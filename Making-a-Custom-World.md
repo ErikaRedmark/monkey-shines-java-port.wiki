@@ -43,7 +43,7 @@ In a default setup, the left side of the screen contains the palette. This is wh
 The first thing to understand is how a world is structured. A Monkey Shines world is composed of several levels, with the starting level being 1000. Levels are numbered according to their position. A level that is directly above 1000 is **1100**. A level that is directly below 1000 is **900**. For horizontal movement, going to the left is a -1, so left of 1000 is **999**. Likewise, right of 1000 would be a +1 for **1001**
 
 Here is the example, along with a few more level numbers to show the pattern:
-`
+```
           1100
             |
     999 - 1000 - 1001 - 1002 - 1003
@@ -51,7 +51,7 @@ Here is the example, along with a few more level numbers to show the pattern:
            900 - 901            903
             |
            800
-`
+```
 
 There are a few things to note here. The first is that this numbering scheme means that if you go too far horizontally, you may run into the levels above... for example, if 1003 went to 1004 to 1005 and upwards, it could clash with levels you wish to be to the left of 1100, not to the right of 1003. This is **unlikely** to happen as that would be a rather large level, but be aware that at extremes, the numbering system will start to get a little funky.
 
@@ -103,7 +103,7 @@ A sprite will start at some location in the level. If it has any velocity, it wi
 ### The Sprite Editor
 
 When editing an existing sprite, or adding a new sprite, a sprite editor dialog will appear. We'll go through each field one at a time. It isn't as intimidating as it looks, and in many cases, some fields will not be relevant. This documentation assumes knowledge of the Cartesian Coordinate System when I talk about x and y positions. The primary difference between this game and a standard coordinate system is that the 0,0 point is the top-left of the playable area, but going **down** has **increasing** y levels.
-`
+```
 + x  0  1  2  3  4  5
 y +------------------
 0 |  
@@ -112,7 +112,7 @@ y +------------------
 3 |
 4 |
 5 |
-`
+```
 
 1. Top-Left(X) and (Y): Location of the top-left part of the rectangle that the sprite will live in. Basically, the sprite can go as high as y and as far left as x before having to bonce back.
 2. Width and Height: High wide and high the rectangle will be. Together with Top-Left, this defines the entire rectangle.
@@ -229,19 +229,19 @@ To delete a template:
 
 When creating a new template, keep in mind: the size of the tilemap editor is not always the size a template will be created as. Extra space on the top and left of your actual tiles is part of the template, but extra space to the right and bottom is clipped when the template is saved. For example, lets pretend we have a template that is just two tiles, a left and right side of some solid tile. | | is an empty space, |X| is a tile:
 
-`
+```
 |x|x| |
 | | | |
 | | | |
-`
+```
 
 The tilemap is 3x3, but the template created is 2x1. The extra rows and cols are removed because they are not needed. Contrast this with:
 
-`
+```
 | | | |
 | |x|x|
 | | | |
-`
+```
 
 The tile map is 3x3, and the template created will be 3x2. The extra row at the top is preserved, as is the extra column to the left. The only thing clipped is the bottom.
 
