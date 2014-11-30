@@ -89,4 +89,7 @@ Velocity (y)  | (Velocity) -Vertical
 Pay attention to the - sign for velocities. These are flipped in the port.
 
 # Final Notes
-Be sure to playtest the world. The port uses a black-box recreation of the original engine. Whilst this recreation is very close to the original, any jumps or other points that may have required very, very fine pixel-perfect precision may become impossible in the port. Restructure the level as needed.
+
+1.  Be sure to playtest the world. The port uses a black-box recreation of the original engine. Whilst this recreation is very close to the original, any jumps or other points that may have required very, very fine pixel-perfect precision may become impossible in the port. Restructure the level as needed.
+
+2.  Bonus levels are on screen -8000. Basically, due to a mistake in the early design of this port, the numbering for levels in a world when moving up/down is inverted. In order to preserve the logical layout of the world, inversion rules are applied (so level 900 in the original becomes 1100 in the port, for example). Since level 10000 was always the bonus level in the original, applying the inversion rules brings the bonus level to -8000 for the port. Nothing special about that number, just how the math worked out. If you are interested in the details, see the source code in the package `org.erikaredmark.monkeyshines.editor.importlogic`.
