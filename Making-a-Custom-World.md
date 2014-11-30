@@ -139,3 +139,39 @@ From Top to Bottom, the four selection boxes to the right of Id are:
 
 4. Two Sets Type: This is only enabled if the sprite has two rows of animation defined. The first row of animation can either be the sprite moving right or moving up, and the second row is either the sprite moving left or moving down. This determines which of two possibilities to take, which controls when the sprite change animation rows (whether it be because of switching direction on the horizontal axis, or switching direction on the vertical axis. *Two Sets Horizontal* is the default and causes animation row switching for bouncing off the left and right bounds, and *Two Sets Vertical* causes animation row switching for bounding off the top and bottom bounds. [Trivia: Whilst the original game provided capability for two sets vertical, no original levels ever used that feature.]
 
+Press 'Okay' to save changes.
+
+### Offscreen Sprites
+It is okay to define a sprite that can move offscreen. Sprite can either pop into or out of (or both) a level from any side by being defined past the boundaries of the level (negative numbers for left/top, and values greater than 640 for the right side and greater than 400 for the bottom). Obviously, these sprites can't be clicked to be edited. To edit them, go to Sprites->Edit Offscreen Sprites... .A selection dialog may appear if there are multiple sprites offscreen. Select one and start editing.
+
+### Sprite Selector
+If clicking a location or editing offscreen sprites resolves multiple sprites to choose from, a sprite selector dialog will appear. The dialog shows the image of all the relevant sprites, as well as their x/y starting locations (which is the most likely thing to be different about them). Note that when editing sprites, they maintain their order in the dialog. So, if there are 4 identical sprites and you select the third one in the dialog, then edit it, close, and select again and get the same dialog, the third one will refer to the same sprite. This can help when editing nearly identical sprites.
+
+## Setting an Exit Point
+Every world must have at least one exit door somewhere (a Sprite defined as being an Exit Door). The exit sprite is never drawn or interactive until all red keys have been collected in the world. When Bonzo grabs the last red key, the bonus timer starts. It ends, along with the level and scoring, when he touches the sprite designated as the Exit Door. A couple notes:
+
+1. A level may have multiple exit doors, even on the same screen. They all behave the same. Once all red keys are collected, they all become active.
+2. A level with no exit doors is unbeatable. Don't do that.
+
+## The Bonus Level
+Creating a bonus level entails three things:
+
+1. Creating at least one blue key in the world.
+2. Specifying the id of the bonus level in Special->Set Bonus Screen...
+3. Creating sprites of type 'Bonus Door' to allow Bonzo to transport to the bonus screen and back.
+
+Bonus doors have a similar property to exit doors; they are all invisible until the last blue key is collected. At that point, all Bonus doors become active. What they do when Bonzo touches them depends on the circumstances. If Bonzo has not yet gone through a bonus door, then touching one will transport him to the bonus screen (at the defined starting location, see 'Starting Location Placement' for more information). Once he has transported to the bonus screen, touching a bonus door will now transport him back to the screen which contained the bonus door that he touched originall (also at the defined starting location).
+
+Essentially, Bonzo has two states, in the bonus level, and not in the bonus level. Going through a bonus door swaps those states and transports Bonzo either to the bonus level, or to the level with the door he originally went through. If the bonus level connects to the main level... this can cause weird situations, so it is probably a good idea to not have the two sections of the world connect.
+
+Some Notes:
+1. A level is not limited to just 2 bonus doors (the bonus level entrance and exit). There can be any number of doors, and they are subject to the above rules. Any door in the main world will transport Bonzo to the bonus level. Any door in the bonus level will return Bonzo back to the *same* Bonus door he originally used to get in.
+2. If a bonus level is provided, it is probably a good idea, for gameplay reasons, to have a way out. This means at least one bonus door to get in, and one bonus door to get out.
+3. If somehow the bonus level specified in Special->Set Bonus Screen... refers to a non-existent level (it was deleted or it was never set from the default) touching a bonus door will do nothing. This is better than a crash but is probably not useful in any way.
+
+## Starting Location Placement
+For each level, Bonzo has a 'starting location'. This defaults to 0,0 (top left) and can be modified with a special brush from Special->Place Bonzo. Every level has a 'starting location', and this is relevant for different reasons. In order of importance:
+
+1. Level 1000: Gameplay always starts here, so the starting location defined here is essentially the true starting location for the world.
+2. Bonus Level and Levels with Bonus Doors: If a level is defined as a bonus level, then Bonzo always transports to that level at the specified starting location. Likewise, when returning from the bonus level to the level that contained the bonus door he originally entered, he will be placed at the starting location.
+3. Respawn: The Respawn rules are a bit complex and may require modification. At a basic level, when Bonzo dies he must respawn somewhere, preferably somewhere safe. The game backtracks through levels and locations he was to find a place to respawn him, typically based on where he was. In cases where this algorithm fails, the last resort is to place him a starting location on either the screen he died on or a past screen.
