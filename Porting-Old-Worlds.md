@@ -9,7 +9,7 @@ All translators will translate level and world data, NOT graphics or sounds. Tec
 
 3. Order must be maintained for ppat patterns also.  Make sure pattern0, pattern1, pattern2... etc are all ordered the same way they appear in ResEdit.
 
-4. Original Monkey Shines levels did not have full screen backgrounds. It is **not ** required to add a placeholder.
+4. Original Monkey Shines levels did not have full screen backgrounds. It is **not** required to add a placeholder.
 
 # Translators
 
