@@ -13,8 +13,23 @@ All translators will translate level and world data, NOT graphics or sounds. Hen
 
 # Translators
 
-## Resource Fork Translator (Not Available Yet)
-This takes a resource pack and resource fork and creates a world from the two.
+## Resource Fork Translator (Available since v0.6.0)
+This takes a resource pack and resource fork and creates a world from the two. This can either be run headless (as in from command line) or from the Level Editor.
+
+First, make sure you prepare a folder containing both the original resource fork of the Monkey Shines level and the resource pack with the graphics and sounds that must still be manually prepared.
+
+For translating using the level editor:
+
+1.  Go to File->Import... and select both the resource fork file and resource pack file.
+2.  Click 'Import'
+3.  If successful, the new world will be saved to the directory containing the resource pack, with the same name as the resource pack, but with the extension .world (that will also be the world name). The world will be loaded automatically as well into the editor.
+4.  Tweak and test for any issues. Exit and Bonus doors sometimes are not set properly.
+
+For translating using the command line (fill in the <''> with the path to the proper files
+
+`java -cp "<Monkey Shines jar path> org.erikaredmark.monkeyshines.editor.importlogic.ResourceForkTranslator <path to resource fork> <path to resource pack>
+
+As with the level editor, a .world file will be created in the resource pack folder. You can then load this level up in the level editor and make any needed modifications. 
 
 ## Basic Translator (Available since v0.3.0)
 This is run from the main class `org.erikaredmark.monkeyshines.editor.importlogic.BasicTranslator`, for example:
@@ -72,3 +87,6 @@ Velocity (x)  | (Velocity) -Horizontal
 Velocity (y)  | (Velocity) -Vertical
 
 Pay attention to the - sign for velocities. These are flipped in the port.
+
+# Final Notes
+Be sure to playtest the world. The port uses a black-box recreation of the original engine. Whilst this recreation is very close to the original, any jumps or other points that may have required very, very fine pixel-perfect precision may become impossible in the port. Restructure the level as needed.
