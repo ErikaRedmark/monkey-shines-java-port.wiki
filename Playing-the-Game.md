@@ -24,19 +24,21 @@ All the original levels from the classic game have been ported as of version 0.3
 
 6. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds in the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
 
+Finally, there are a few addon worlds in the .zip downloaded from the 'releases' tab (these addon worlds are NOT on source control so they are not in the commit history). Currently, the following addon worlds have been ported:
+
+1. Cory's Storm Keep
+
 # Ending a level
 
 A level ends when you either get to the exit door, lose your lives, or press the 'escape' key. 
 
 # Making a level to play
 
-The provided level editor can be used to create worlds. At this moment in time, it IS _critical_ feature complete. This means that, barring unforeseen bugs, you should be able to make every world from the original game if you so had time. There are a few exploited glitches in a few custom worlds for Monkey Shines (such as hazards that don't kill Bonzo, like the rain in Cory's Storm Keep) that aren't available yet in the engine, but the main, core mechanics do exist to make complete worlds.
+The provided level editor can be used to create worlds. It is currently fully feature complete. A full documentation can be found at [[Making a Custom World]].
 
-The editor is still a work in progress, and was mainly designed just to get worlds working to test the engine. Nevertheless, it is improving and is becoming easier to use.
+# Work in Progress / Contact
 
-# Work in Progress
-
-As far as I (Erika Redmark) am concerned, this game is moving into Beta with the introduction of all the main worlds. There are probably yet-undiscovered bugs, and the level editor needs some retooling to be a little more user friendly. Please give any (constructive) feedback to maniacmonkeyinspace@gmail.com
+Please give any feedback to me, Erika Redmark, at maniacmonkeyinspace@gmail.com, and feel free to open up issues on the github page if you notice anything odd.
 
 # Original Game Fun Glitch (Windows)
 
