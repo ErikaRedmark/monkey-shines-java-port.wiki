@@ -22,6 +22,7 @@ You can look at an existing resource pack for an example to follow along.
 * **bonusNumbers.png:** A 160x30 image, with digits 0-9. Each digit is 16x30. These numbers are rendered as the 'countdown' once the last red key is grabbed.
 * **scoreNumbers.png:** Same dimensions as _bonusNumbers.png_, but this is for the score in the upper left of the screen. 
 * **uibanner.png:** A 640x80 image that is to be displayed at the top of the game to indicate score, countdown, energy, current powerup, number of lives, and current level. The only real reason to modify this is to change the current level image. The locations where the game will draw score, energy, and other information is hardcoded.
+* **energy.png:** An 8x11 image that is the energy bar drawn at the top of the screen. This bar is divided into 3 sections by the game: the first 2 columns is drawn at the far left of the energy bar in the UI, the last 2 at the far right, and the middle 4 are repeated until the end of the bar.
 
 ## Gameplay
 * **solids.png:** An image of any dimensions that are a multiple of 20 (both width and height). Each 20x20 cell contains one tile. Tiles of this type are considered solids in game terms, meaning bonzo can not jump, walk, or fall through them in any way.
