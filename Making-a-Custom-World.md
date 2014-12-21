@@ -69,7 +69,7 @@ Designing the world is as simple as creating a level (1000 always exists) and ed
 6.  Conveyers: These move Bonzo faster in one direction, and slower in the other, when he is standing on them, and even after he jumps off, carrying his momentum (until he lands on a non-conveyer surface again). Conceptually, they act like thrus in all other regards.
 7.  Collapsibles: These start breaking apart when Bonzo stands on them, until they are gone. Conceptually, they act like thru tiles when present, and when destroyed they act like scenery. 
 8.  Goodies: These are the fun things Bonzo grabs for points and special effects. Goodies can be skinned differently for each world, but all worlds have the same types of goodies. Note there is a majour difference from the original game here: Goodies MAY be placed on tiles; they themselves are not considered a tile. The only tile that you should really not put a goodie on is a solid tile, because, barring glitches, Bonzo cannot ever grab a goodie on a solid tile.
-9.  Erasers: There are three erasers: the one with the cut through the solid tile erases tile objects, cut through the bee is the eraser for bees, and finally the cut through the apple erases goodies (since goodies and tiles can occupy the same space, a separate eraser is provided for each)
+9.  Erasers: There are three erasers: the one with the cut through the solid tile erases tile objects, cut through the bee is the eraser for sprites of any kind, and finally the cut through the apple erases goodies (since goodies and tiles can occupy the same space, a separate eraser is provided for each)
 
 Most of these are pretty easy to use. Two require a bit more explanation: Hazards and Sprites.
 
