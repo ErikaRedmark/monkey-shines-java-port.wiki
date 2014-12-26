@@ -16,7 +16,9 @@ All translators will translate level and world data, NOT graphics or sounds. Tec
 ## Resource Fork Translator (Available since v0.6.0)
 This takes a resource pack and resource fork and creates a world from the two. This can either be run headless (as in from command line) or from the Level Editor.
 
-First, make sure you prepare a folder containing both the original resource fork of the Monkey Shines level and the resource pack with the graphics and sounds that must still be manually prepared.
+First, make sure you prepare a folder containing both the original resource fork of the Monkey Shines level and the resource pack with the graphics and sounds.
+
+To actually obtain the resource fork, one can use an emulator (SheepShaver) and move the world file over from the emulator to the primary windows filesystem. The Resource Fork will be automatically extracted; check the .rsrc folder that appears in the destination. A file with the same name as the original will be there, and will represent the resource fork. The resource fork format is exactly the same there as it is internally in the Mac OS systems, so the file itself is a valid resource fork and can be examined by things like ResCafe or other tools. Specifically for translation, it means the editor can understand it.
 
 For translating using the level editor:
 
