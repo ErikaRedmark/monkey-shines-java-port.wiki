@@ -27,9 +27,11 @@ For translating using the level editor:
 3.  If successful, the new world will be saved to the directory containing the resource pack, with the same name as the resource pack, but with the extension .world (that will also be the world name). The world will be loaded automatically as well into the editor.
 4.  Tweak and test for any issues. Exit and Bonus doors sometimes are not set properly.
 
-For translating using the command line (fill in the <''> with the path to the proper files
+For translating using the command line (fill in the [''] with the path to the proper files
 
-`java -cp "<Monkey Shines jar path> org.erikaredmark.monkeyshines.editor.importlogic.ResourceForkTranslator <path to resource fork> <path to resource pack>
+```
+java -cp "[Monkey Shines jar path] org.erikaredmark.monkeyshines.editor.importlogic.ResourceForkTranslator [path to resource fork] [path to resource pack]
+```
 
 As with the level editor, a .world file will be created in the resource pack folder. You can then load this level up in the level editor and make any needed modifications. 
 
