@@ -24,9 +24,11 @@ All the original levels from the classic game have been ported as of version 0.3
 
 6. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds in the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
 
-Finally, there are a few addon worlds in the .zip downloaded from the 'releases' tab (these addon worlds are NOT on source control so they are not in the commit history). Currently, the following addon worlds have been ported:
+Finally, there are a few addon worlds in the .zip downloaded from the 'releases' tab. Additionally, the addon worlds can be found in the 'extras' folder on source control.
 
-1. Cory's Storm Keep
+1. **Phil's Mac World**: The winner of the original Fantasoft level design contest back in the days of the original game. This is a Mac OS themed level (pre Mac OS 9), and is incredibly difficult. Due to pixel-perfect collision algorithms, many of the sprites, being rectangular and boxy, are more difficult to jump over and avoid than in other worlds.
+
+2. **Cory's Storm Keep**: A gloomy themed level with a castle and lots of rain. This level layout is slightly modified from the original due to engine differences. Note that the bonus door on this world is **not** optional.
 
 # Ending a level
 
