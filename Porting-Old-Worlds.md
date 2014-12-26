@@ -30,7 +30,7 @@ For translating using the level editor:
 For translating using the command line (fill in the [''] with the path to the proper files
 
 ```
-java -cp "[Monkey Shines jar path] org.erikaredmark.monkeyshines.editor.importlogic.ResourceForkTranslator [path to resource fork] [path to resource pack]
+java -cp "[Monkey Shines jar path]" org.erikaredmark.monkeyshines.editor.importlogic.ResourceForkTranslator [path to resource fork] [path to resource pack]
 ```
 
 As with the level editor, a .world file will be created in the resource pack folder. You can then load this level up in the level editor and make any needed modifications. 
