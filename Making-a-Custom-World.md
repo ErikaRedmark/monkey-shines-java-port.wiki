@@ -40,7 +40,7 @@ In a default setup, the left side of the screen contains the palette. This is wh
 
 ## Level Structure
 
-The first thing to understand is how a world is structured. A Monkey Shines world is composed of several levels, with the starting level being 1000. Levels are numbered according to their position. A level that is directly above 1000 is **1100**. A level that is directly below 1000 is **900**. For horizontal movement, going to the left is a -1, so left of 1000 is **999**. Likewise, right of 1000 would be a +1 for **1001**
+The first thing to understand is how a world is structured. A Monkey Shines world is composed of several levels, with the starting level being 1000. Levels are numbered according to their position. A level that is directly above 1000 is **1100**, so a +100 change. A level that is directly below 1000 is **900**, a -100 change. For horizontal movement, going to the left is a -1, so left of 1000 is **999**. Likewise, right of 1000 would be a +1 for **1001**
 
 Here is the example, along with a few more level numbers to show the pattern:
 ```
