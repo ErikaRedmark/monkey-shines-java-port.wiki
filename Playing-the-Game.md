@@ -10,25 +10,25 @@ _Tip: It may help to press the 'Help' button on the main menu. It currently uses
 
 # Finding a level to play
 
-All the original levels from the classic game have been ported as of version 0.3.1, although only Spooked, In The Drink, and In The Swing have been proven to be beatable, and only the bonus levels for Spooked and In The Swing have been proven to work (if you beat one of the others let me know!). Access them from the World Selection screen in the game (click the 'Play' button on the main menu)
+All the original levels from the classic game have been ported as of version 0.3.1. Listed below are the levels and if they have been playtested for beatability (if you beat one of the others let me know!). Access them from the World Selection screen in the game (click the 'Play' button on the main menu)
 
-1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game. It has a haunted theme and is one of the easier levels of the game. It has roughly been playtested and is beatable. Note that there are 6 extra-life goodies right at the start. This is because the game is still in play-testing phase. They will be removed from the final game (or you can remove them yourself using the level editor) eventually.
+1. **Spooked (_Monkey Shines/src/resources/worlds/Spooked_)**: This is the first level of the original game. It has a haunted theme and is one of the easier levels of the game. Been playtested to be beatable
 
 2. **In The Swing(_Monkey Shines/src/resources/worlds/In The Swing_)**: This was the last level of the original game, although it's probably second in terms of difficulty. It has also been playtested to be beatable.
 
-3. **Spaced Out**: A space themed level taking place on the Moon most likely. Probably one of the most challenging levels in the game.
+3. **Spaced Out**: A space themed level taking place on the Moon most likely. Probably one of the most challenging levels in the game. Playtested to be beatable, although the bonus level accessibility is unknown.
 
-4. **About The House**: A house level with a moderate difficulty all around, and a majour difficulty spike in a few areas.
+4. **About The House**: A house level with a moderate difficulty all around, and a majour difficulty spike in a few areas. Not proven beatable, and bonus level currently inaccessible due to issue #70.
 
-5. **In The Drink**: A water themed level (no water physics!) with a similar difficulty as About The House, but a smaller world.
+5. **In The Drink**: A water themed level (no water physics!) with a similar difficulty as About The House, but a smaller world. Playtested to be beatable, although bonus level accessibility is unknown.
 
 6. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds in the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
 
 Finally, there are a few addon worlds in the .zip downloaded from the 'releases' tab. Additionally, the addon worlds can be found in the 'extras' folder on source control.
 
-1. **Phil's Mac World**: The winner of the original Fantasoft level design contest back in the days of the original game. This is a Mac OS themed level (pre Mac OS 9), and is incredibly difficult. Due to pixel-perfect collision algorithms, many of the sprites, being rectangular and boxy, are more difficult to jump over and avoid than in other worlds.
+1. **Phil's Mac World**: The winner of the original Fantasoft level design contest back in the days of the original game. This is a Mac OS themed level (pre Mac OS 9), and is incredibly difficult. Due to pixel-perfect collision algorithms, many of the sprites, being rectangular and boxy, are more difficult to jump over and avoid than in other worlds. Has not been proven to be beatable in the new engine yet.
 
-2. **Cory's Storm Keep**: A gloomy themed level with a castle and lots of rain. This level layout is slightly modified from the original due to engine differences. Note that the bonus door on this world is **not** optional.
+2. **Cory's Storm Keep**: A gloomy themed level with a castle and lots of rain. This level layout is slightly modified from the original due to engine differences. Note that the bonus door on this world is **not** optional. Has been playtested to be beatable.
 
 # Ending a level
 
