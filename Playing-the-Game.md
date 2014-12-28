@@ -20,7 +20,7 @@ All the original levels from the classic game have been ported as of version 0.3
 
 4. **About The House**: A house level with a moderate difficulty all around, and a majour difficulty spike in a few areas. Playtested to be beatable, although the bonus level accessibility is unknown. __Quick note: I do not know how to beat the level without sacrificing a life on the bottomost-rightmost screen to get the key, and then respawning and jumping again and timing the jump right to fall behind the hammer on the next leap__.
 
-5. **In The Drink**: A water themed level (no water physics!) with a similar difficulty as About The House, but a smaller world. Playtested to be beatable, although bonus level accessibility is unknown.
+5. **In The Drink**: A water themed level (no water physics!) with a similar difficulty as About The House, but a smaller world. Playtested to be beatable.
 
 6. **Debug World (_extra/debug_worlds/DebugWorld_)**: This is a testing ground for certain game mechanics, and has evolved and been evolving as the first level made with ongoing development. It is mainly intended for playtesting and does not offer a challenge. This is what would be considered an 'addon world' since it isn't part of the 5 main worlds in the game, so must be accessed by clicking 'Other' on the World Selection screen and selecting the .world file manually.
 
