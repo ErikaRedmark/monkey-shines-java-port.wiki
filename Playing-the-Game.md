@@ -18,7 +18,7 @@ All the original levels from the classic game have been ported as of version 0.3
 
 3. **Spaced Out**: A space themed level taking place on the Moon most likely. Probably one of the most challenging levels in the game. Playtested to be beatable, although the bonus level accessibility is unknown.
 
-4. **About The House**: A house level with a moderate difficulty all around, and a majour difficulty spike in a few areas. Not proven beatable, and bonus level currently inaccessible due to issue #70.
+4. **About The House**: A house level with a moderate difficulty all around, and a majour difficulty spike in a few areas. Playtested to be beatable, although the bonus level accessibility is unknown. __Quick note: I do not know how to beat the level without sacrificing a life on the bottomost-rightmost screen to get the key, and then respawning and jumping again and timing the jump right to fall behind the hammer on the next leap__.
 
 5. **In The Drink**: A water themed level (no water physics!) with a similar difficulty as About The House, but a smaller world. Playtested to be beatable, although bonus level accessibility is unknown.
 
