@@ -192,6 +192,9 @@ A level can be copied, wholesale, to another location. This can help when re-arr
 ### Reset Screen
 Resets the screen as if Bonzo just entered the screen. When editing, Sprite movements and hazard animations (along with other animations) can become out-of-sync. Adding sprites to a level whilst other sprites are moving will create a false picture of that the screen will look at when initially loaded. Use this typically after editing sprites to get an idea how their movements synchronise.
 
+### Show Coordinates
+Press the 'c' key whilst working in the main level editor canvas to show/hide the coordinate display at the lower left corner. This display mainly intended to make it easier to line things up between level screens. Instead of having to count tiles, you can just bring up the coordinates and see what y or x level some horizontal or vertical construction ends so you can continue it in the next screen.
+
 ### Author, Author
 A level can have an author information embedded into it. Go to Special->Author... and type whatever information you want to embed in the level about yourself (intended mostly for your name).
 
