@@ -1,24 +1,22 @@
-The readme in the 'master' branch gives an overview of this project. The wiki is intended as a help documentation for getting started just playing the game (without the whole checkout and setup project in Eclipse part), as well as eventually game play mechanics and level editor usage.
-
-As the game is a work in progress, so is this wiki.
-
 # Running the Game
 
 ## Preconditions
 You must have Java 7 or higher installed.
 
-## Getting Started: The immediate way
-The .jar is effectively the main application that you will run to play the game or use the level editor. This allows one to quickly run the game and level editor without downloading the code and compiling it or setting it up in Eclipse. Please note that current versions of the game do NOT have easy-to-double-click-and-well-named launch icons yet.
+## Getting Started: Windows
+Download the latest version of Monkey Shines (1.0.0). It contains executables for both the game and the level editor. Simply double click what you want and have fun.
 
-1. Ensure you have downloaded the release .jar (https://github.com/ErikaRedmark/monkey-shines-java-port/releases)
+## Getting Started: The immediate way (Mac/Linux/Any OS with a JVM)
 
-2. If you want to just play the game (no level editor) you can just double click the .jar file and open it up, and move on to [Gameplay](Playing the Game) Otherwise, continue to step 3.
+1. Ensure you have downloaded the release (https://github.com/ErikaRedmark/monkey-shines-java-port/releases) and navigated to the location where the .jar is stored.
+
+2. If you want to just play the game (no level editor) you can just double click the .jar file and open it up, and move on to [Gameplay](Playing the Game). Otherwise, continue to step 3.
 
 3. Open a terminal/command window and navigate to the directory that you downloaded the .jar file to.
 
-4. For the game, run `java -cp "Monkey Shines_v#.#.#.jar" org.erikaredmark.monkeyshines.MonkeyShines`, replacing the '#' with the version you downloaded. As stated by step 2, you can also just double click to do this.
+4. For the game, run `java -cp "<name of monkey shines.jar>" org.erikaredmark.monkeyshines.MonkeyShines`, replacing the <> contents with whatever the name of the .jar is (depends on release. Do not include the actual '<' '>' symbols). As stated by step 2, you can also just double click to do this.
 
-5. For the level editor, run `java -cp "Monkey Shines_v#.#.#.jar" org.erikaredmark.monkeyshines.editor.LevelEditor`
+5. For the level editor, run `java -cp "<name of monkey shines.jar>" org.erikaredmark.monkeyshines.editor.LevelEditor`
 
 ## Getting Started: The fairly quick way
 You can compile the code and create the .jar yourself. You will need to download and set up Maven to do so
