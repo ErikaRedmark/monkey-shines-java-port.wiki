@@ -22,7 +22,7 @@ If you still have problems, jump down to 'Getting Started: The immediate way'
 
 replacing the <> contents with whatever the name of the .jar is (depends on release. Do not include the actual '<' '>' symbols). 
 
-5. For the level editor, run `java -cp "<name of monkey shines.jar>" org.erikaredmark.monkeyshines.editor.LevelEditor`. Setting the library path is not required here as the level editor does not use lwjgl.
+4. For the level editor, run `java -cp "<name of monkey shines.jar>" org.erikaredmark.monkeyshines.editor.LevelEditor`. Setting the library path is not required here as the level editor does not use lwjgl.
 
 ## Getting Started: The fairly quick way
 You can compile the code and create the .jar yourself. You will need to download and set up Gradle to do so
