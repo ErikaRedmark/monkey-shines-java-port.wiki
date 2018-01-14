@@ -1,7 +1,7 @@
 # Running the Game
 
 ## Preconditions
-You must have Java 7 or higher installed.
+You must have Java 8 or higher installed.
 
 ## Getting Started: Windows
 Download the latest version of Monkey Shines (1.1.0). It contains executables for both the game and the level editor. Simply double click what you want and have fun.
