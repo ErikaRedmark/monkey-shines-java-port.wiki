@@ -2,7 +2,7 @@ This is an ongoing collection of information attempting to understand the old fi
 
 1. The actual Resource Fork. Some compatible programs (such as the SheepShaver emulator) will break a single file from the Mac system into two, one representing the data fork, and the other representing the resource fork. The resource fork file follows the specifications of a resource fork type outlined in the [Macintosh Toolbox Reference](https://developer.apple.com/legacy/library/documentation/mac/pdf/MoreMacintoshToolbox.pdf#page=151). An example of this is the file created in the .rsrc folder when transferring files using SheepShaver emulator. At the time a translator is coded and testing to be mostly working using this format.
 
-2. The .msh windows format files, whose file structure is really, really similar to an actual Resource Fork, but has differences that prevent it from being understood by utilities that assume a Macintosh Resource Fork format. It was most likely translated using a proprietary form. No translator currently exists for this file format.
+2. The .msh windows format files, whose file structure is really, really similar to an actual Resource Fork, but has differences that prevent it from being understood by utilities that assume a Macintosh Resource Fork format. It was most likely translated using a proprietary form. No translator currently exists for this file format. *If you would like to contribute to this project, figuring out how to extract the resource fork data from .msh files would be amazing, since those are the ones likely to be found online!*
 
 # Common
 
