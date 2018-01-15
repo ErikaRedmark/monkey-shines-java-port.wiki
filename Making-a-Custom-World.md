@@ -59,11 +59,16 @@ There are a few things to note here. The first is that this numbering scheme mea
 
 Keeping this in mind, this will allow you to set up your levels in your custom world the way you want to. As long as there is someway for Bonzo to jump through either the top, left, right, or bottom side of a level, he can transport to the adjacent level. *If there is no adjacent level, Bonzo becomes Pacman*, essentially appearing on the opposite side of the same level. This typically should not occur in real gameplay. For example, in the original game, doing this would white screen and crash the game, so no original levels have this quirk. This pacman behaviour was coded simply so something other than crashing could happen on screen transference.
 
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/goto_screen.png]]
+
+You can use 'GoTo Level...' to both select existing levels or build new ones. If a level hasn't been created yet, the phrase 'New' will appear in place of the thumbnail.
+
 ## Building your World
 
 Designing the world is as simple as creating a level (1000 always exists) and editing it using the supplied palette on the left. From bottom to top (left to right), the tabs are
 
 1.  Sprites: This palette always contains an icon with a pointer finger and a bee signifying 'edit existing sprites'. The rest of the palette shows all the sprites available for the world.
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/sprite_placement.png]]
 2.  Solids: All the solid blocks for the world. Bonzo cannot pass these tiles in any way.
 3.  Thrus: All the 'thru' blocks. Bonzo can jump through them, even walk through them, but they block downwards movement. In other words, Bonzo can stand on these, but they don't otherwise obstruct his movement.
 4.  Scenes: All the scenery. Scenery is intended for making a level look nice and has no effect on the gameplay **directly**. However, scenery that looks like solids or thrus can be used for hidden passages or tricking the player.
@@ -77,6 +82,8 @@ Most of these are pretty easy to use. Two require a bit more explanation: Hazard
 
 ## Defining Hazards
 Each hazard graphic for a world represents one 'type' of hazard. All hazards of that type (that graphic) will exhibit the same properties in the game. By default, all hazards are defined as exploding, causing a burn death. To modify this, go to Hazards->Edit Hazards...
+
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/hazards_editor.PNG]]
 
 This screen shows, on the left, a graphic of each hazard defined in the level. Next to those graphics are icons that give information about the hazard. In order, the icons are:
 
@@ -103,6 +110,8 @@ A Sprite lives inside of a rectangle. Each sprite defines three main properties 
 A sprite will start at some location in the level. If it has any velocity, it will start moving in the given direction, switching directions if it hits the edge of it's living rectangle. All locations are specified in pixels, not tiles. As a result, sprites can be partway between other tiles.
 
 ### The Sprite Editor
+
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/sprite_editor.png]]
 
 When editing an existing sprite, or adding a new sprite, a sprite editor dialog will appear. We'll go through each field one at a time. It isn't as intimidating as it looks, and in many cases, some fields will not be relevant. This documentation assumes knowledge of the Cartesian Coordinate System when I talk about x and y positions. The primary difference between this game and a standard coordinate system is that the 0,0 point is the top-left of the playable area, but going **down** has **increasing** y levels.
 ```
@@ -149,6 +158,8 @@ Press 'Okay' to save changes.
 ### Offscreen Sprites
 It is okay to define a sprite that can move offscreen. Sprite can either pop into or out of (or both) a level from any side by being defined past the boundaries of the level (negative numbers for left/top, and values greater than 640 for the right side and greater than 400 for the bottom). Obviously, these sprites can't be clicked to be edited. To edit them, go to Sprites->Edit Offscreen Sprites... .A selection dialog may appear if there are multiple sprites offscreen. Select one and start editing.
 
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/edit_offscreen_sprites.png]]
+
 ### Sprite Selector
 If clicking a location or editing offscreen sprites resolves multiple sprites to choose from, a sprite selector dialog will appear. The dialog shows the image of all the relevant sprites, as well as their x/y starting locations (which is the most likely thing to be different about them). Note that when editing sprites, they maintain their order in the dialog. So, if there are 4 identical sprites and you select the third one in the dialog, then edit it, close, and select again and get the same dialog, the third one will refer to the same sprite. This can help when editing nearly identical sprites.
 
@@ -186,9 +197,11 @@ For each level, Bonzo has a 'starting location'. This defaults to 0,0 (top left)
 There are a few more assorted functions for editing levels.
 
 ### Background
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/background_selector.png]]
 Go to Screens->Change Background... to modify the background used for that level
 
 ### Copy/Paste
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/copy_screen.png]]
 A level can be copied, wholesale, to another location. This can help when re-arranging large parts of the world without having to recreate the levels from scratch at different locations. Go to Screens->Copy Screen To... and select the source level (defaults to the current level) and the destination level to copy to. If the destination already exists, a dialog will ask you if you are sure before continuing. Copying over an existing level basically will delete the original, so be careful.
 
 ### Reset Screen
@@ -201,6 +214,9 @@ Press the 'c' key whilst working in the main level editor canvas to show/hide th
 A level can have an author information embedded into it. Go to Special->Author... and type whatever information you want to embed in the level about yourself (intended mostly for your name).
 
 ## Templates
+
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/template_empty.png]]
+
 Templates are a completely new concept that was not in the original level editor, and may be a bit complicated to use at first. The intention is to make editing levels easier when dealing with multi-blocks. For example, look at the trees in 'In The Swing' or even the left-right side blocks in 'In The Drink' that make up the majority of the levels. These are tiles that are designed to go together. They don't always, but in most cases they do. Templates allow you to define a set of tiles to be drawn together, at once, that can then be selected as a brush and painted whole-cloth onto a level.
 
 Templates are saved separately from the world, as they are not part of the actual game, but rather meta-data for the level editor. They are intended only to help design levels quicker.
@@ -231,6 +247,8 @@ To draw a template:
 1. Ensure that none of the buttons at the bottom are 'stuck' (Edit and Remove) otherwise clicking a template will have the wrong effect.
 2. Click the template you want to draw to the level.
 3. Draw the template to the level as you would draw any other tile. Template drawing starts at the top-left of the template.
+
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/template_usage.png]]
 
 To delete a template:
 
