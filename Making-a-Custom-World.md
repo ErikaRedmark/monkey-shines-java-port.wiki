@@ -34,7 +34,9 @@ Go to File->Save to save your world. Worlds are always saved to their .world fil
 
 ## The Editor Overview
 
-~TODO insert some screenshots of the editor so it is easier to reference different tools.~
+First, you have to make a new world, or load an existing .world file. When you do, you get the main level editor screen:
+
+[[https://github.com/ErikaRedmark/redmark_wiki_images/blob/master/monkey_shines/level_editor/main_editor.png]]
 
 In a default setup, the left side of the screen contains the palette. This is where you select your brush. Your brush is either placing something in the world like tiles and sprites, editing something with special properties in the world (currently only sprites), or deleting things from the world. At any one time, you are editing a single screen of the world. By default, the world loads at screen 1000. To change the current level you are editing, go to Screens->Go To Screen... and find or enter the number of the screen you wish to edit (more information on screens later). At the bottom is the 'Templates' palette, which is a bit more complex and will be discussed much later.
 
