@@ -140,8 +140,6 @@ Speed(x, y) Remember that speeds are inverted in port.
 Possible majour issue with sprite ids: In the port a sprite may have two sets of animation, but both sets
 are ONE id, with extra metadata specifying if it can face a specific direction. The original had each sprite sheet it's own id. Will need to look at resource pack dynamically and build a mapping from sprite Id in original to sprite Id AND single facing direction (basically a single piece of data will become two based on the resource pack)
 
-Finally, the Id will always be `0` for the bonus door and `1` for the exit door, given how the original was hard-coded. There is no need to check additional flags for that.
-
 Below is a Legend (partially verified) of the flags for Subkind. Some items are not required for the port.
 
 ```
@@ -154,7 +152,7 @@ Below is a Legend (partially verified) of the flags for Subkind. Some items are 
 4. Two Way facing Horizontal
 5. Two Way Facing Vertical
 6. ?
-7. Door. Does not indicate whether bonus or exit. In original game, resource Id 0 was always bonus and resource Id 1 was always exit. This seems hardcoded, so looking at this bit is not relevant; just need to look at sprite id and compare to either 0 for bonus, 1 for exit, anything else for other.
+7. Door. Does not indicate whether bonus or exit. In original game, whether a door was a bonus or exit door was a property of the level, not the sprite. This must be combined with the level id it appears on to know whether it is a bonus or exit door.
 8. Energy Drainer if 1, Normal sprite if 0.
 
 Continuing on the look at the Spaced out level 1000
