@@ -83,7 +83,7 @@ This screen shows, on the left, a graphic of each hazard defined in the level. N
     2.  A lightning bolt. Bonzo will be electrocuted by this hazard.
     3.  A bee stinger. Bonzo will act as if was killed by a bee (large bump on his head) by the hazard.
     4.  A skull and crossbones. This simply means a standard death animation as if he was hit by a sprite.
-    5.  A Peace symbol. This hazard is harmless and will not effect Bonzo in any way.
+    5.  A Peace symbol. This hazard is harmless and will not affect Bonzo in any way.
 
 2.  Whether it explodes. This is simple: Either the icon is there (indicating the hazard explodes) or it isn't. This does stack with the harmless hazards, so they can still explode just deal no damage. Hazards that explode do have a slight gameplay effect: If Bonzo has a shield, the hazard explodes but Bonzo is unaffected. Even if the shield goes away, the hazard is still gone and can't hurt him anymore until the screen is reset (when he moves off the current level to another one)
 
