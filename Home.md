@@ -33,7 +33,7 @@ You can compile the code and create the .jar yourself. You will need to download
 4. This will create in the `ms_release` directory a `data` folder containing the natives needed for Monkey Shines, as well as `Monkey Shines-all.jar`.
 5. Perform steps 2 - 5 from 'Getting Started: The immediate way' to run the program. Do *not* run the `Monkey Shines.jar`, run the `Monkey Shines-all.jar`. If you run only `shadowJar` it should not generate the one without bundled dependencies.
 
-You can technically make release versions of Monkey Shines (.exe wrappers) by using Launch4j on the provided .xml configuration files in the `build` directory.
+You can technically make release versions of Monkey Shines (.exe wrappers) by using Launch4j on the provided .xml configuration files in the `ms_release` directory.
 
 ## Getting Started: The easy way
 1. Contact someone close to you and ask them to follow steps outlined in either "Getting Started: The immediate way" or "Getting Started: The fairly quick way"
