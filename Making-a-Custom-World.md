@@ -1,4 +1,4 @@
-The game is provided with a Level Editor. It's not particularly obvious yet how to start it (the downloaded .jar must be run from the command line specifying the Editor program; double clicking launches the normal game). For example:
+The game is provided with a Level Editor. If you are using non-windows executables, you can still run the level editor as such:
 
 `java -cp "Monkey Shines_v#.#.#.jar" org.erikaredmark.monkeyshines.editor.LevelEditor`
 
