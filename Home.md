@@ -4,7 +4,7 @@
 You must have Java 8 or higher installed.
 
 ## Getting Started: Windows
-Download the latest version of Monkey Shines (1.1.1). It contains executables for both the game and the level editor. Simply double click what you want and have fun.
+Download the latest version of Monkey Shines (1.2.0). It contains executables for both the game and the level editor. Simply double click what you want and have fun.
 
 If the game doesn't seem to start when trying to open a world, make sure the game is launched with the 'data' folder intact and containing all the native libraries for your platform. Monkey Shines as of version 1.1.0 uses Slick2D and by extension lwjgl, which uses native libraries. 
 
